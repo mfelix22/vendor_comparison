@@ -223,13 +223,8 @@ class CostingController extends Controller
     {
         $costing->load(['creator', 'vehicles.accessories']);
 
-        // Auto-sort vehicles by Pulau -> Provinsi -> Pemakaian -> sort_order so grouping & horizontal cell merging are cohesive
-        $sortedVehicles = $costing->vehicles->sortBy([
-            ['pulau', 'asc'],
-            ['provinsi', 'asc'],
-            ['pemakaian', 'asc'],
-            ['sort_order', 'asc'],
-        ])->values();
+        // Auto-sort vehicles in national geographic sequence: Jawa -> Bali -> Nusa Tenggara -> Sumatra -> Kalimantan -> Sulawesi -> Papua
+        $sortedVehicles = CostingVehicle::sortVehicles($costing->vehicles);
         $costing->setRelation('vehicles', $sortedVehicles);
 
         // Group accessories by name across vehicles
@@ -270,6 +265,7 @@ class CostingController extends Controller
         }
 
         $costing->load(['vehicles.accessories']);
+        $costing->setRelation('vehicles', CostingVehicle::sortVehicles($costing->vehicles));
         $bbnList   = CostingBbnMaster::where('is_active', true)->orderBy('name')->get();
         $templates = CostingAccessoryTemplate::orderBy('sort_order')->get();
         $brands    = CostingBrand::where('is_active', true)->orderBy('name')->pluck('name')->toArray();

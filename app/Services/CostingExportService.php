@@ -3,6 +3,7 @@
 namespace App\Services;
 
 use App\Models\Costing;
+use App\Models\CostingVehicle;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -23,6 +24,28 @@ class CostingExportService
                 'JAWA TIMUR'                 => 'D0EAD4', // Pale Mint Sage
                 'BANTEN'                     => 'CDECCD', // Light Meadow
                 'DAERAH ISTIMEWA YOGYAKARTA' => 'E5EED0', // Light Tea Green
+                'D.I. YOGYAKARTA'            => 'E5EED0', // Light Tea Green
+            ],
+        ],
+        'BALI' => [
+            'main' => 'F4B084', // Soft Coral Rose
+            'provinces' => [
+                'BALI' => 'FCE4D6', // Soft Coral
+            ],
+        ],
+        'NUSA TENGGARA' => [
+            'main' => 'F8CBAD', // Soft Warm Apricot
+            'provinces' => [
+                'NUSA TENGGARA BARAT' => 'FADBD8', // Pale Rose
+                'NUSA TENGGARA TIMUR' => 'F8D7DA', // Pastel Salmon
+            ],
+        ],
+        'BALI & NUSA TENGGARA' => [
+            'main' => 'F4B084', // Soft Coral Rose
+            'provinces' => [
+                'BALI'                => 'FCE4D6', // Soft Coral
+                'NUSA TENGGARA BARAT' => 'FADBD8', // Pale Rose
+                'NUSA TENGGARA TIMUR' => 'F8D7DA', // Pastel Salmon
             ],
         ],
         'SUMATERA' => [
@@ -38,6 +61,21 @@ class CostingExportService
                 'BANGKA BELITUNG'  => 'FDEBD2', // Warm Gold Cream
                 'BENGKULU'         => 'FBE8DA', // Light Bisque
                 'LAMPUNG'          => 'F5D8C3', // Light Terracotta
+            ],
+        ],
+        'SUMATRA' => [
+            'main' => 'F8CBAD',
+            'provinces' => [
+                'ACEH'             => 'FCE4D6',
+                'SUMATERA UTARA'   => 'FCE8D5',
+                'SUMATERA BARAT'   => 'FBE5C8',
+                'RIAU'             => 'FDEBD0',
+                'KEPULAUAN RIAU'   => 'FCE1C9',
+                'JAMBI'            => 'F8E0C8',
+                'SUMATERA SELATAN' => 'FADBD8',
+                'BANGKA BELITUNG'  => 'FDEBD2',
+                'BENGKULU'         => 'FBE8DA',
+                'LAMPUNG'          => 'F5D8C3',
             ],
         ],
         'KALIMANTAN' => [
@@ -61,12 +99,22 @@ class CostingExportService
                 'SULAWESI TENGGARA' => 'EBE2F5', // Pastel Lilac
             ],
         ],
-        'BALI & NUSA TENGGARA' => [
-            'main' => 'F4B084', // Soft Coral Rose
+        'PAPUA' => [
+            'main' => 'A2D9CE', // Soft Seafoam Teal
             'provinces' => [
-                'BALI'                => 'FCE4D6', // Soft Coral
-                'NUSA TENGGARA BARAT' => 'FADBD8', // Pale Rose
-                'NUSA TENGGARA TIMUR' => 'F8D7DA', // Pastel Salmon
+                'PAPUA'             => 'D4EFDF', // Soft Seafoam
+                'PAPUA BARAT'       => 'E5F9E0', // Pale Sage Aqua
+                'PAPUA BARAT DAYA'  => 'D0ECE7', // Light Aqua Breeze
+                'PAPUA PEGUNUNGAN'  => 'E1F5FE', // Crisp Aqua
+                'PAPUA SELATAN'     => 'E0F2F1', // Pale Teal
+                'PAPUA TENGAH'      => 'DCECC9', // Pastel Aqua Grass
+            ],
+        ],
+        'MALUKU' => [
+            'main' => 'A2D9CE',
+            'provinces' => [
+                'MALUKU'            => 'D1F2EB', // Light Mint Aqua
+                'MALUKU UTARA'      => 'E8F8F5', // Pale Aqua
             ],
         ],
         'PAPUA & MALUKU' => [
@@ -141,13 +189,8 @@ class CostingExportService
      */
     private function buildSheet(\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet $sheet, Costing $costing, bool $isSmd): void
     {
-        // Auto-sort vehicles by Pulau -> Provinsi -> Pemakaian -> sort_order so grouping & horizontal cell merging are cohesive
-        $vehicles = $costing->vehicles->sortBy([
-            ['pulau', 'asc'],
-            ['provinsi', 'asc'],
-            ['pemakaian', 'asc'],
-            ['sort_order', 'asc'],
-        ])->values();
+        // Auto-sort vehicles in national geographic sequence: Jawa -> Bali -> Nusa Tenggara -> Sumatra -> Kalimantan -> Sulawesi -> Papua
+        $vehicles = CostingVehicle::sortVehicles($costing->vehicles);
         $sheet->setTitle($isSmd ? 'SMD' : 'BU AB');
 
         $thinBorder = [
@@ -214,7 +257,7 @@ class CostingExportService
         $startColP = null;
         foreach ($vehicles as $idx => $v) {
             $cNum = $idx + 2;
-            $val = strtoupper(trim($v->pulau ?: ''));
+            $val = strtoupper(trim($v->getDisplayPulau() ?: ($v->pulau ?: '')));
             if ($val === $currPulau) {
                 // extend group
             } else {
@@ -257,7 +300,7 @@ class CostingExportService
         foreach ($vehicles as $idx => $v) {
             $cNum = $idx + 2;
             $val = strtoupper(trim($v->provinsi ?: ''));
-            $pVal = strtoupper(trim($v->pulau ?: ''));
+            $pVal = strtoupper(trim($v->getDisplayPulau() ?: ($v->pulau ?: '')));
             if ($val === $currProv) {
                 // extend group
             } else {
@@ -639,12 +682,7 @@ class CostingExportService
         $sheet->getStyle('A2')->getFont()->setName('Calibri')->setItalic(true)->setSize(10)->getColor()->setRGB('4B5563');
 
         // Aggregate vehicles by Provinsi and Lokasi Pemakaian
-        $sortedVehicles = $costing->vehicles->sortBy([
-            ['pulau', 'asc'],
-            ['provinsi', 'asc'],
-            ['pemakaian', 'asc'],
-            ['sort_order', 'asc'],
-        ]);
+        $sortedVehicles = CostingVehicle::sortVehicles($costing->vehicles);
 
         $summary = [];
         foreach ($sortedVehicles as $v) {
@@ -654,7 +692,7 @@ class CostingExportService
 
             if (!isset($summary[$prov])) {
                 $summary[$prov] = [
-                    'pulau' => strtoupper(trim($v->pulau ?: '')),
+                    'pulau' => strtoupper(trim($v->getDisplayPulau() ?: ($v->pulau ?: ''))),
                     'locations' => [],
                     'subtotal' => 0,
                 ];
