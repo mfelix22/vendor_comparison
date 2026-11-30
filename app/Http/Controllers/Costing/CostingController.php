@@ -11,6 +11,7 @@ use App\Models\CostingBrand;
 use App\Models\CostingLokasiPemakaian;
 use App\Models\CostingVehicle;
 use App\Models\CostingVehicleType;
+use App\Services\CostingExportService;
 use App\Services\CostingOdooService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -488,7 +489,7 @@ class CostingController extends Controller
             ->with('success', "Costing {$num} has been deleted.");
     }
 
-    public function export(Costing $costing, \App\Services\CostingExportService $exportService)
+    public function export(Costing $costing, CostingExportService $exportService)
     {
         if ($costing->isTender()) {
             if ($costing->isPendingApproval()) {
