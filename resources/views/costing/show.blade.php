@@ -1114,80 +1114,94 @@
                         @endforeach
                     </tr>
 
-                    {{-- Row 7: BBN --}}
+                    {{-- Row 7: NIK --}}
                     <tr>
                         <td class="excel-row-hdr" data-row="7">7</td>
-                        <td class="excel-cell cell-cyan cell-left" data-coord="A7" data-val="BBN :">
+                        <td class="excel-cell cell-yellow cell-left" data-coord="A7" data-val="NIK :">
+                            NIK :
+                        </td>
+                        @foreach ($vehicles as $idx => $v)
+                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
+                            <td class="excel-cell cell-yellow cell-center text-uppercase" data-coord="{{ $colLet }}7" data-val="{{ $v->nik }}">
+                                {{ $v->nik ?: '—' }}
+                            </td>
+                        @endforeach
+                    </tr>
+
+                    {{-- Row 8: BBN --}}
+                    <tr>
+                        <td class="excel-row-hdr" data-row="8">8</td>
+                        <td class="excel-cell cell-cyan cell-left" data-coord="A8" data-val="BBN :">
                             BBN :
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}7" data-val="{{ $v->bbn }}">
+                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}8" data-val="{{ $v->bbn }}">
                                 {{ $v->bbn }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 8: Pemakaian --}}
+                    {{-- Row 9: Pemakaian --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="8">8</td>
-                        <td class="excel-cell cell-cyan cell-left" data-coord="A8" data-val="Pemakaian :">
+                        <td class="excel-row-hdr" data-row="9">9</td>
+                        <td class="excel-cell cell-cyan cell-left" data-coord="A9" data-val="Pemakaian :">
                             Pemakaian :
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}8" data-val="{{ $v->pemakaian }}">
+                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}9" data-val="{{ $v->pemakaian }}">
                                 {{ $v->pemakaian }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 9: Qty Unit --}}
+                    {{-- Row 10: Qty Unit --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="9">9</td>
-                        <td class="excel-cell cell-cyan cell-left" data-coord="A9" data-val="Qty Unit :">
+                        <td class="excel-row-hdr" data-row="10">10</td>
+                        <td class="excel-cell cell-cyan cell-left" data-coord="A10" data-val="Qty Unit :">
                             Qty Unit :
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}9" data-val="{{ $v->qty ?: 1 }}">
+                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}10" data-val="{{ $v->qty ?: 1 }}">
                                 {{ $v->qty ?: 1 }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 10: Harga OTR --}}
+                    {{-- Row 11: Harga OTR --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="10">10</td>
-                        <td class="excel-cell cell-times-bold cell-left" data-coord="A10" data-val="Harga OTR">
+                        <td class="excel-row-hdr" data-row="11">11</td>
+                        <td class="excel-cell cell-times-bold cell-left" data-coord="A11" data-val="Harga OTR">
                             Harga OTR
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-times-bold cell-right" data-coord="{{ $colLet }}10" data-val="{{ (float)$v->harga_otr }}">
+                            <td class="excel-cell cell-times-bold cell-right" data-coord="{{ $colLet }}11" data-val="{{ (float)$v->harga_otr }}">
                                 {{ number_format($v->harga_otr, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 11: Diskon --}}
+                    {{-- Row 12: Diskon --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="11">11</td>
-                        <td class="excel-cell cell-times cell-left" data-coord="A11" data-val="Diskon">
+                        <td class="excel-row-hdr" data-row="12">12</td>
+                        <td class="excel-cell cell-times cell-left" data-coord="A12" data-val="Diskon">
                             Diskon
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right {{ $v->diskon > 0 ? 'text-danger' : '' }}" data-coord="{{ $colLet }}11" data-val="{{ (float)$v->diskon }}">
+                            <td class="excel-cell cell-calibri-bold cell-right {{ $v->diskon > 0 ? 'text-danger' : '' }}" data-coord="{{ $colLet }}12" data-val="{{ (float)$v->diskon }}">
                                 {{ number_format($v->diskon, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 12: Harga Nett --}}
+                    {{-- Row 13: Harga Nett --}}
                     <tr style="background-color: #f0fdf4;">
-                        <td class="excel-row-hdr" data-row="12">12</td>
-                        <td class="excel-cell cell-times-bold cell-left text-success" data-coord="A12" data-val="Harga Nett">
+                        <td class="excel-row-hdr" data-row="13">13</td>
+                        <td class="excel-cell cell-times-bold cell-left text-success" data-coord="A13" data-val="Harga Nett">
                             Harga Nett
                         </td>
                         @foreach ($vehicles as $idx => $v)
@@ -1195,50 +1209,50 @@
                                 $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); 
                                 $nett = (float)$v->harga_otr - (float)$v->diskon;
                             @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right text-success" data-coord="{{ $colLet }}12" data-formula="={{ $colLet }}10-{{ $colLet }}11" data-val="{{ $nett }}">
+                            <td class="excel-cell cell-calibri-bold cell-right text-success" data-coord="{{ $colLet }}13" data-formula="={{ $colLet }}11-{{ $colLet }}12" data-val="{{ $nett }}">
                                 {{ number_format($nett, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 13: Blank --}}
+                    {{-- Row 14: Blank --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="13">13</td>
-                        <td class="excel-cell" data-coord="A13" data-val=""></td>
+                        <td class="excel-row-hdr" data-row="14">14</td>
+                        <td class="excel-cell" data-coord="A14" data-val=""></td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell" data-coord="{{ $colLet }}13" data-val=""></td>
+                            <td class="excel-cell" data-coord="{{ $colLet }}14" data-val=""></td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 14: Estimasi kenaikan harga --}}
+                    {{-- Row 15: Estimasi kenaikan harga --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="14">14</td>
-                        <td class="excel-cell cell-times-bold cell-left" data-coord="A14" data-val="Estimasi kenaikan harga">
+                        <td class="excel-row-hdr" data-row="15">15</td>
+                        <td class="excel-cell cell-times-bold cell-left" data-coord="A15" data-val="Estimasi kenaikan harga">
                             Estimasi kenaikan harga
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}14" data-val="{{ (float)$v->estimasi_kenaikan }}">
+                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}15" data-val="{{ (float)$v->estimasi_kenaikan }}">
                                 {{ number_format($v->estimasi_kenaikan, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 15: Blank --}}
+                    {{-- Row 16: Blank --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="15">15</td>
-                        <td class="excel-cell" data-coord="A15" data-val=""></td>
+                        <td class="excel-row-hdr" data-row="16">16</td>
+                        <td class="excel-cell" data-coord="A16" data-val=""></td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell" data-coord="{{ $colLet }}15" data-val=""></td>
+                            <td class="excel-cell" data-coord="{{ $colLet }}16" data-val=""></td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 16: Harga setelah estimasi kenaikan --}}
+                    {{-- Row 17: Harga setelah estimasi kenaikan --}}
                     <tr style="background-color: #fefce8;">
-                        <td class="excel-row-hdr" data-row="16">16</td>
-                        <td class="excel-cell cell-times-bold cell-left" data-coord="A16" data-val="Harga setelah estimasi kenaikan">
+                        <td class="excel-row-hdr" data-row="17">17</td>
+                        <td class="excel-cell cell-times-bold cell-left" data-coord="A17" data-val="Harga setelah estimasi kenaikan">
                             Harga setelah estimasi kenaikan
                         </td>
                         @foreach ($vehicles as $idx => $v)
@@ -1247,38 +1261,38 @@
                                 $nett = (float)$v->harga_otr - (float)$v->diskon;
                                 $afterIncrease = $nett + (float)$v->estimasi_kenaikan;
                             @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}16" data-formula="={{ $colLet }}12+{{ $colLet }}14" data-val="{{ $afterIncrease }}">
+                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}17" data-formula="={{ $colLet }}13+{{ $colLet }}15" data-val="{{ $afterIncrease }}">
                                 {{ number_format($afterIncrease, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 17: Blank --}}
-                    <tr>
-                        <td class="excel-row-hdr" data-row="17">17</td>
-                        <td class="excel-cell" data-coord="A17" data-val=""></td>
-                        @foreach ($vehicles as $idx => $v)
-                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell" data-coord="{{ $colLet }}17" data-val=""></td>
-                        @endforeach
-                    </tr>
-
-                    {{-- Row 18: Tambahan : --}}
+                    {{-- Row 18: Blank --}}
                     <tr>
                         <td class="excel-row-hdr" data-row="18">18</td>
-                        <td class="excel-cell cell-calibri cell-left fw-semibold text-primary" data-coord="A18" data-val="Tambahan : ">
-                            Tambahan : 
-                        </td>
+                        <td class="excel-cell" data-coord="A18" data-val=""></td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
                             <td class="excel-cell" data-coord="{{ $colLet }}18" data-val=""></td>
                         @endforeach
                     </tr>
 
-                    {{-- Accessories Rows (Row 19 onwards) --}}
+                    {{-- Row 19: Tambahan : --}}
+                    <tr>
+                        <td class="excel-row-hdr" data-row="19">19</td>
+                        <td class="excel-cell cell-calibri cell-left fw-semibold text-primary" data-coord="A19" data-val="Tambahan : ">
+                            Tambahan : 
+                        </td>
+                        @foreach ($vehicles as $idx => $v)
+                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
+                            <td class="excel-cell" data-coord="{{ $colLet }}19" data-val=""></td>
+                        @endforeach
+                    </tr>
+
+                    {{-- Accessories Rows (Row 20 onwards) --}}
                     @php 
-                        $curRowBu = 19;
-                        $accStartBu = 19;
+                        $curRowBu = 20;
+                        $accStartBu = 20;
                     @endphp
                     @foreach ($accNames as $accName)
                         <tr>
@@ -1364,7 +1378,7 @@
                                 }
                                 $grandTotal = $afterIncrease + $accSum;
                             @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right text-primary" data-coord="{{ $colLet }}{{ $grandTotalRowBu }}" data-formula="={{ $colLet }}16+{{ $colLet }}{{ $totalAccRowBu }}" data-val="{{ $grandTotal }}">
+                            <td class="excel-cell cell-calibri-bold cell-right text-primary" data-coord="{{ $colLet }}{{ $grandTotalRowBu }}" data-formula="={{ $colLet }}17+{{ $colLet }}{{ $totalAccRowBu }}" data-val="{{ $grandTotal }}">
                                 {{ number_format($grandTotal, 0, ',', '.') }}
                             </td>
                         @endforeach
@@ -1516,100 +1530,114 @@
                         @endforeach
                     </tr>
 
-                    {{-- Row 7: BBN --}}
+                    {{-- Row 7: NIK --}}
                     <tr>
                         <td class="excel-row-hdr" data-row="7">7</td>
-                        <td class="excel-cell cell-cyan cell-left" data-coord="A7" data-val="BBN :">
+                        <td class="excel-cell cell-yellow cell-left" data-coord="A7" data-val="NIK :">
+                            NIK :
+                        </td>
+                        @foreach ($vehicles as $idx => $v)
+                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
+                            <td class="excel-cell cell-yellow cell-center text-uppercase" data-coord="{{ $colLet }}7" data-val="{{ $v->nik }}">
+                                {{ $v->nik ?: '—' }}
+                            </td>
+                        @endforeach
+                    </tr>
+
+                    {{-- Row 8: BBN --}}
+                    <tr>
+                        <td class="excel-row-hdr" data-row="8">8</td>
+                        <td class="excel-cell cell-cyan cell-left" data-coord="A8" data-val="BBN :">
                             BBN :
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}7" data-val="{{ $v->bbn }}">
+                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}8" data-val="{{ $v->bbn }}">
                                 {{ $v->bbn }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 8: Pemakaian --}}
+                    {{-- Row 9: Pemakaian --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="8">8</td>
-                        <td class="excel-cell cell-cyan cell-left" data-coord="A8" data-val="Pemakaian :">
+                        <td class="excel-row-hdr" data-row="9">9</td>
+                        <td class="excel-cell cell-cyan cell-left" data-coord="A9" data-val="Pemakaian :">
                             Pemakaian :
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}8" data-val="{{ $v->pemakaian }}">
+                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}9" data-val="{{ $v->pemakaian }}">
                                 {{ $v->pemakaian }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 9: Qty Unit --}}
+                    {{-- Row 10: Qty Unit --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="9">9</td>
-                        <td class="excel-cell cell-cyan cell-left" data-coord="A9" data-val="Qty Unit :">
+                        <td class="excel-row-hdr" data-row="10">10</td>
+                        <td class="excel-cell cell-cyan cell-left" data-coord="A10" data-val="Qty Unit :">
                             Qty Unit :
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}9" data-val="{{ $v->qty ?: 1 }}">
+                            <td class="excel-cell cell-cyan cell-center" data-coord="{{ $colLet }}10" data-val="{{ $v->qty ?: 1 }}">
                                 {{ $v->qty ?: 1 }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 10: Harga OTR --}}
+                    {{-- Row 11: Harga OTR --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="10">10</td>
-                        <td class="excel-cell cell-times-bold cell-left" data-coord="A10" data-val="Harga OTR">
+                        <td class="excel-row-hdr" data-row="11">11</td>
+                        <td class="excel-cell cell-times-bold cell-left" data-coord="A11" data-val="Harga OTR">
                             Harga OTR
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-times-bold cell-right" data-coord="{{ $colLet }}10" data-val="{{ (float)$v->harga_otr }}">
+                            <td class="excel-cell cell-times-bold cell-right" data-coord="{{ $colLet }}11" data-val="{{ (float)$v->harga_otr }}">
                                 {{ number_format($v->harga_otr, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 11: Blank (NO DISKON!) --}}
+                    {{-- Row 12: Blank (NO DISKON!) --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="11">11</td>
-                        <td class="excel-cell" data-coord="A11" data-val=""></td>
+                        <td class="excel-row-hdr" data-row="12">12</td>
+                        <td class="excel-cell" data-coord="A12" data-val=""></td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell" data-coord="{{ $colLet }}11" data-val=""></td>
+                            <td class="excel-cell" data-coord="{{ $colLet }}12" data-val=""></td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 12: Estimasi kenaikan harga --}}
+                    {{-- Row 13: Estimasi kenaikan harga --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="12">12</td>
-                        <td class="excel-cell cell-times-bold cell-left" data-coord="A12" data-val="Estimasi kenaikan harga">
+                        <td class="excel-row-hdr" data-row="13">13</td>
+                        <td class="excel-cell cell-times-bold cell-left" data-coord="A13" data-val="Estimasi kenaikan harga">
                             Estimasi kenaikan harga
                         </td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}12" data-val="{{ (float)$v->estimasi_kenaikan }}">
+                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}13" data-val="{{ (float)$v->estimasi_kenaikan }}">
                                 {{ number_format($v->estimasi_kenaikan, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 13: Blank --}}
+                    {{-- Row 14: Blank --}}
                     <tr>
-                        <td class="excel-row-hdr" data-row="13">13</td>
-                        <td class="excel-cell" data-coord="A13" data-val=""></td>
+                        <td class="excel-row-hdr" data-row="14">14</td>
+                        <td class="excel-cell" data-coord="A14" data-val=""></td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell" data-coord="{{ $colLet }}13" data-val=""></td>
+                            <td class="excel-cell" data-coord="{{ $colLet }}14" data-val=""></td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 14: Harga setelah estimasi kenaikan (= OTR + Estimasi, NO DISKON!) --}}
+                    {{-- Row 15: Harga setelah estimasi kenaikan (= OTR + Estimasi, NO DISKON!) --}}
                     <tr style="background-color: #fefce8;">
-                        <td class="excel-row-hdr" data-row="14">14</td>
-                        <td class="excel-cell cell-times-bold cell-left" data-coord="A14" data-val="Harga setelah estimasi kenaikan">
+                        <td class="excel-row-hdr" data-row="15">15</td>
+                        <td class="excel-cell cell-times-bold cell-left" data-coord="A15" data-val="Harga setelah estimasi kenaikan">
                             Harga setelah estimasi kenaikan
                         </td>
                         @foreach ($vehicles as $idx => $v)
@@ -1617,38 +1645,38 @@
                                 $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); 
                                 $afterIncreaseSmd = (float)$v->harga_otr + (float)$v->estimasi_kenaikan;
                             @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}14" data-formula="={{ $colLet }}10+{{ $colLet }}12" data-val="{{ $afterIncreaseSmd }}">
+                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}15" data-formula="={{ $colLet }}11+{{ $colLet }}13" data-val="{{ $afterIncreaseSmd }}">
                                 {{ number_format($afterIncreaseSmd, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
 
-                    {{-- Row 15: Blank --}}
-                    <tr>
-                        <td class="excel-row-hdr" data-row="15">15</td>
-                        <td class="excel-cell" data-coord="A15" data-val=""></td>
-                        @foreach ($vehicles as $idx => $v)
-                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell" data-coord="{{ $colLet }}15" data-val=""></td>
-                        @endforeach
-                    </tr>
-
-                    {{-- Row 16: Tambahan : --}}
+                    {{-- Row 16: Blank --}}
                     <tr>
                         <td class="excel-row-hdr" data-row="16">16</td>
-                        <td class="excel-cell cell-calibri cell-left fw-semibold text-primary" data-coord="A16" data-val="Tambahan : ">
-                            Tambahan : 
-                        </td>
+                        <td class="excel-cell" data-coord="A16" data-val=""></td>
                         @foreach ($vehicles as $idx => $v)
                             @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
                             <td class="excel-cell" data-coord="{{ $colLet }}16" data-val=""></td>
                         @endforeach
                     </tr>
 
-                    {{-- Accessories Rows (Row 17 onwards) --}}
+                    {{-- Row 17: Tambahan : --}}
+                    <tr>
+                        <td class="excel-row-hdr" data-row="17">17</td>
+                        <td class="excel-cell cell-calibri cell-left fw-semibold text-primary" data-coord="A17" data-val="Tambahan : ">
+                            Tambahan : 
+                        </td>
+                        @foreach ($vehicles as $idx => $v)
+                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
+                            <td class="excel-cell" data-coord="{{ $colLet }}17" data-val=""></td>
+                        @endforeach
+                    </tr>
+
+                    {{-- Accessories Rows (Row 18 onwards) --}}
                     @php 
-                        $curRowSmd = 17;
-                        $accStartSmd = 17;
+                        $curRowSmd = 18;
+                        $accStartSmd = 18;
                     @endphp
                     @foreach ($accNames as $accName)
                         <tr>
@@ -1733,7 +1761,7 @@
                                 }
                                 $grandTotalSmd = $afterIncreaseSmd + $accSum;
                             @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right text-primary" data-coord="{{ $colLet }}{{ $grandTotalRowSmd }}" data-formula="={{ $colLet }}14+{{ $colLet }}{{ $totalAccRowSmd }}" data-val="{{ $grandTotalSmd }}">
+                            <td class="excel-cell cell-calibri-bold cell-right text-primary" data-coord="{{ $colLet }}{{ $grandTotalRowSmd }}" data-formula="={{ $colLet }}15+{{ $colLet }}{{ $totalAccRowSmd }}" data-val="{{ $grandTotalSmd }}">
                                 {{ number_format($grandTotalSmd, 0, ',', '.') }}
                             </td>
                         @endforeach

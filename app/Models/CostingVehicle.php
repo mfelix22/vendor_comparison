@@ -19,6 +19,7 @@ class CostingVehicle extends Model
         'brand',
         'vehicle_type',
         'odoo_product_id',
+        'nik',
         'bbn',
         'odoo_bbn_id',
         'pemakaian',

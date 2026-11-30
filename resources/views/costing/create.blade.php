@@ -370,6 +370,10 @@
                             <tr id="rowType">
                                 <td class="costing-label-col">Type Kendaraan :</td>
                             </tr>
+                            {{-- Row: NIK --}}
+                            <tr id="rowNik">
+                                <td class="costing-label-col">NIK :</td>
+                            </tr>
                             {{-- Row: BBN --}}
                             <tr id="rowBbn">
                                 <td class="costing-label-col">BBN :</td>
@@ -856,6 +860,7 @@
             let brand = data.brand || '';
             let vType = data.vehicle_type || '';
             let odooProdId = data.odoo_product_id || '';
+            let nik = data.nik || '';
             let bbn = data.bbn || '';
             let pemakaian = data.pemakaian || '';
             let note = data.note || '';
@@ -953,6 +958,15 @@
                 </div>
             `;
             document.getElementById('rowType').appendChild(tdType);
+
+            // 3b. NIK Cell
+            const tdNik = document.createElement('td');
+            tdNik.id = `cellNik_${vIndex}`;
+            tdNik.innerHTML = `
+                <input type="text" name="vehicles[${vIndex}][nik]" id="inputNik_${vIndex}"
+                    class="form-control form-control-sm text-uppercase" placeholder="NIK..." value="${nik}" maxlength="50" autocomplete="off">
+            `;
+            document.getElementById('rowNik').appendChild(tdNik);
 
             // 4. BBN Cell (Tax / Samsat only - decoupled from Pulau/Provinsi)
             const tdBbn = document.createElement('td');
@@ -1363,6 +1377,7 @@
                 `cellProvinsi_${vIndex}`,
                 `cellBrand_${vIndex}`,
                 `cellType_${vIndex}`,
+                `cellNik_${vIndex}`,
                 `cellBbn_${vIndex}`,
                 `cellPemakaian_${vIndex}`,
                 `cellQty_${vIndex}`,
