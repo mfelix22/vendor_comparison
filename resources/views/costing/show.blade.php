@@ -709,13 +709,8 @@
     @endif
 
     @php
-        // Auto-sort vehicles by Pulau -> Provinsi -> Pemakaian -> sort_order so grouping & horizontal cell merging are cohesive
-        $vehicles = $costing->vehicles->sortBy([
-            ['pulau', 'asc'],
-            ['provinsi', 'asc'],
-            ['pemakaian', 'asc'],
-            ['sort_order', 'asc'],
-        ])->values();
+        // Auto-sort vehicles in national geographic sequence: Jawa -> Bali -> Nusa Tenggara -> Sumatra -> Kalimantan -> Sulawesi -> Papua
+        $vehicles = \App\Models\CostingVehicle::sortVehicles($costing->vehicles);
         $colCount = count($vehicles);
         $colLetters = [];
         for ($i = 0; $i <= $colCount; $i++) {
@@ -730,7 +725,7 @@
         $spanP = 0;
         foreach ($vehicles as $idx => $v) {
             $cNum = $idx + 2;
-            $val = strtoupper(trim($v->pulau ?: ''));
+            $val = strtoupper(trim($v->getDisplayPulau() ?: ($v->pulau ?: '')));
             if ($val === $currPulau) {
                 $spanP++;
             } else {
@@ -754,7 +749,7 @@
         foreach ($vehicles as $idx => $v) {
             $cNum = $idx + 2;
             $val = strtoupper(trim($v->provinsi ?: ''));
-            $pVal = strtoupper(trim($v->pulau ?: ''));
+            $pVal = strtoupper(trim($v->getDisplayPulau() ?: ($v->pulau ?: '')));
             if ($val === $currProv) {
                 $spanPr++;
             } else {
@@ -782,6 +777,28 @@
                     'JAWA TIMUR'                 => 'd0ead4', // Pale Mint Sage
                     'BANTEN'                     => 'cdeccd', // Light Meadow
                     'DAERAH ISTIMEWA YOGYAKARTA' => 'e5eed0', // Light Tea Green
+                    'D.I. YOGYAKARTA'            => 'e5eed0', // Light Tea Green
+                ],
+            ],
+            'BALI' => [
+                'main' => 'f4b084', // Soft Coral Rose
+                'provinces' => [
+                    'BALI' => 'fce4d6', // Soft Coral
+                ],
+            ],
+            'NUSA TENGGARA' => [
+                'main' => 'f8cbad', // Soft Warm Apricot
+                'provinces' => [
+                    'NUSA TENGGARA BARAT' => 'fadbd8', // Pale Rose
+                    'NUSA TENGGARA TIMUR' => 'f8d7da', // Pastel Salmon
+                ],
+            ],
+            'BALI & NUSA TENGGARA' => [
+                'main' => 'f4b084', // Soft Coral Rose
+                'provinces' => [
+                    'BALI'                => 'fce4d6', // Soft Coral
+                    'NUSA TENGGARA BARAT' => 'fadbd8', // Pale Rose
+                    'NUSA TENGGARA TIMUR' => 'f8d7da', // Pastel Salmon
                 ],
             ],
             'SUMATERA' => [
@@ -797,6 +814,21 @@
                     'BANGKA BELITUNG'  => 'fdebd2', // Warm Gold Cream
                     'BENGKULU'         => 'fbe8da', // Light Bisque
                     'LAMPUNG'          => 'f5d8c3', // Light Terracotta
+                ],
+            ],
+            'SUMATRA' => [
+                'main' => 'f8cbad', // Soft Amber Peach
+                'provinces' => [
+                    'ACEH'             => 'fce4d6',
+                    'SUMATERA UTARA'   => 'fce8d5',
+                    'SUMATERA BARAT'   => 'fbe5c8',
+                    'RIAU'             => 'fdebd0',
+                    'KEPULAUAN RIAU'   => 'fce1c9',
+                    'JAMBI'            => 'f8e0c8',
+                    'SUMATERA SELATAN' => 'fadbd8',
+                    'BANGKA BELITUNG'  => 'fdebd2',
+                    'BENGKULU'         => 'fbe8da',
+                    'LAMPUNG'          => 'f5d8c3',
                 ],
             ],
             'KALIMANTAN' => [
@@ -820,12 +852,22 @@
                     'SULAWESI TENGGARA' => 'ebe2f5', // Pastel Lilac
                 ],
             ],
-            'BALI & NUSA TENGGARA' => [
-                'main' => 'f4b084', // Soft Coral Rose
+            'PAPUA' => [
+                'main' => 'a2d9ce', // Soft Seafoam Teal
                 'provinces' => [
-                    'BALI'                => 'fce4d6', // Soft Coral
-                    'NUSA TENGGARA BARAT' => 'fadbd8', // Pale Rose
-                    'NUSA TENGGARA TIMUR' => 'f8d7da', // Pastel Salmon
+                    'PAPUA'             => 'd4efdf', // Soft Seafoam
+                    'PAPUA BARAT'       => 'e5f9e0', // Pale Sage Aqua
+                    'PAPUA BARAT DAYA'  => 'd0ece7', // Light Aqua Breeze
+                    'PAPUA PEGUNUNGAN'  => 'e1f5fe', // Crisp Aqua
+                    'PAPUA SELATAN'     => 'e0f2f1', // Pale Teal
+                    'PAPUA TENGAH'      => 'dcecc9', // Pastel Aqua Grass
+                ],
+            ],
+            'MALUKU' => [
+                'main' => 'a2d9ce',
+                'provinces' => [
+                    'MALUKU'            => 'd1f2eb', // Light Mint Aqua
+                    'MALUKU UTARA'      => 'e8f8f5', // Pale Aqua
                 ],
             ],
             'PAPUA & MALUKU' => [
@@ -852,8 +894,15 @@
         $getProvColor = function ($pulau, $provinsi) use ($regionalTheme) {
             $p = strtoupper(trim($pulau ?? ''));
             $pr = strtoupper(trim($provinsi ?? ''));
-            $hex = $regionalTheme[$p]['provinces'][$pr] ?? ($regionalTheme[$p]['main'] ?? 'f8f8f8');
-            return '#' . $hex;
+            if (isset($regionalTheme[$p]['provinces'][$pr])) {
+                return '#' . $regionalTheme[$p]['provinces'][$pr];
+            }
+            foreach ($regionalTheme as $islandData) {
+                if (isset($islandData['provinces'][$pr])) {
+                    return '#' . $islandData['provinces'][$pr];
+                }
+            }
+            return '#' . ($regionalTheme[$p]['main'] ?? 'f8f8f8');
         };
 
         // Summary of Quantities per Province and Location
@@ -865,7 +914,7 @@
             $q = (int) ($v->qty ?: 1);
             if (!isset($provSummary[$p])) {
                 $provSummary[$p] = [
-                    'pulau' => strtoupper(trim($v->pulau ?: '')),
+                    'pulau' => strtoupper(trim($v->getDisplayPulau() ?: ($v->pulau ?: ''))),
                     'locations' => [],
                     'totalQty' => 0,
                 ];
@@ -877,7 +926,16 @@
             $provSummary[$p]['totalQty'] += $q;
             $totalCostingQty += $q;
         }
-        ksort($provSummary);
+        uksort($provSummary, function ($a, $b) use ($provSummary) {
+            $pulauA = $provSummary[$a]['pulau'] ?? '';
+            $pulauB = $provSummary[$b]['pulau'] ?? '';
+            $rankA = \App\Models\CostingVehicle::determineRegionRank($pulauA, $a);
+            $rankB = \App\Models\CostingVehicle::determineRegionRank($pulauB, $b);
+            if ($rankA !== $rankB) {
+                return $rankA <=> $rankB;
+            }
+            return $a <=> $b;
+        });
     @endphp
 
     {{-- Total Quantity per Provinsi Live Summary Banner --}}
