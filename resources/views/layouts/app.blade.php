@@ -36,6 +36,19 @@
         .navbar .navbar-brand,
         .navbar .nav-link {
             color: #fff !important;
+            white-space: nowrap;
+        }
+
+        @media (min-width: 992px) {
+            .navbar .nav-link {
+                padding-left: 0.45rem;
+                padding-right: 0.45rem;
+                font-size: 0.84rem;
+            }
+        }
+
+        .navbar .navbar-text {
+            white-space: nowrap;
         }
 
         .navbar .nav-link:hover {
@@ -161,7 +174,7 @@
 
 <body>
 
-    <nav class="navbar navbar-expand-lg mb-4 d-print-none">
+    <nav class="navbar navbar-expand-lg mb-3 d-print-none">
         <div class="container-xl">
             @php
                 $isCostingModule = request()->is('costing*');
@@ -292,18 +305,6 @@
                                 </li>
                             </ul>
                         </li>
-                        @if (Auth::user()->isAdmin())
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('admin.users') ? 'active fw-bold' : '' }}" href="{{ route('admin.users') }}">
-                                    <i class="bi bi-people me-1"></i>Users
-                                </a>
-                            </li>
-                            <li class="nav-item">
-                                <a class="nav-link {{ request()->routeIs('admin.backups.*') ? 'active fw-bold' : '' }}" href="{{ route('admin.backups.index') }}">
-                                    <i class="bi bi-database-down me-1"></i>Backups
-                                </a>
-                            </li>
-                        @endif
                     @elseif ($isCarModule)
                         {{-- Dedicated Car Comparison Navigation --}}
                         @if (Auth::check() && Auth::user()->canAccessCar())
@@ -335,18 +336,6 @@
                                     @endif
                                 </a>
                             </li>
-                            @if (Auth::user()->isAdmin())
-                                <li class="nav-item">
-                                    <a class="nav-link {{ request()->routeIs('admin.users') ? 'active fw-bold' : '' }}" href="{{ route('admin.users') }}">
-                                        <i class="bi bi-people me-1"></i>Users
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link {{ request()->routeIs('admin.backups.*') ? 'active fw-bold' : '' }}" href="{{ route('admin.backups.index') }}">
-                                        <i class="bi bi-database-down me-1"></i>Backups
-                                    </a>
-                                </li>
-                            @endif
                         @endif
                     @else
                         {{-- Vendor Comparison Module Navigation (100% Unchanged as before!) --}}
@@ -380,29 +369,51 @@
                                     </a>
                                 </li>
                             @endif
-                            @if (Auth::user()->isAdmin())
-                                <li class="nav-item">
-                                    <a class="nav-link {{ request()->routeIs('admin.users') ? 'active fw-bold' : '' }}" href="{{ route('admin.users') }}">
-                                        <i class="bi bi-people me-1"></i>Users
-                                    </a>
-                                </li>
-                                <li class="nav-item">
-                                    <a class="nav-link {{ request()->routeIs('admin.backups.*') ? 'active fw-bold' : '' }}" href="{{ route('admin.backups.index') }}">
-                                        <i class="bi bi-database-down me-1"></i>Backups
-                                    </a>
-                                </li>
-                            @endif
                         @endauth
                     @endif
+                    @auth
+                        @if (Auth::user()->isAdmin())
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle {{ request()->routeIs('admin.*') ? 'active fw-bold' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-shield-lock me-1"></i>Admin
+                                </a>
+                                <ul class="dropdown-menu shadow">
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 {{ request()->routeIs('admin.announcements.*') ? 'active' : '' }}" href="{{ route('admin.announcements.index') }}">
+                                            <i class="bi bi-megaphone {{ request()->routeIs('admin.announcements.*') ? '' : 'text-primary' }}"></i>Announcements
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 {{ request()->routeIs('admin.users') ? 'active' : '' }}" href="{{ route('admin.users') }}">
+                                            <i class="bi bi-people {{ request()->routeIs('admin.users') ? '' : 'text-info' }}"></i>Users
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center gap-2 {{ request()->routeIs('admin.backups.*') ? 'active' : '' }}" href="{{ route('admin.backups.index') }}">
+                                            <i class="bi bi-database-down {{ request()->routeIs('admin.backups.*') ? '' : 'text-success' }}"></i>Backups
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>
+                        @elseif (Auth::user()->isManager())
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.announcements.*') ? 'active fw-bold' : '' }}" href="{{ route('admin.announcements.index') }}">
+                                    <i class="bi bi-megaphone me-1"></i>Announcements
+                                </a>
+                            </li>
+                        @endif
+                    @endauth
                 </ul>
                 @auth
                     <ul class="navbar-nav ms-auto align-items-center gap-2">
                         <li class="nav-item">
-                            <span class="navbar-text text-white-50 small">
-                                <i class="bi bi-person-circle me-1"></i>
-                                {{ Auth::user()->name }}
-                                <span class="badge bg-white text-dark ms-1" style="font-size:.7rem">
-                                    {{ Auth::user()->roleBadge() }}
+                            <span class="navbar-text d-inline-flex align-items-center gap-2 py-0 text-white-50">
+                                <i class="bi bi-person-circle fs-5"></i>
+                                <span class="d-flex flex-column align-items-start lh-1">
+                                    <span class="text-white fw-medium" style="font-size: 0.76rem; margin-bottom: 2px;">{{ Auth::user()->name }}</span>
+                                    <span class="badge bg-white text-dark" style="font-size: 0.62rem; padding: 0.18em 0.45em;">
+                                        {{ Auth::user()->roleBadge() }}
+                                    </span>
                                 </span>
                             </span>
                         </li>
@@ -419,6 +430,12 @@
             </div>
         </div>
     </nav>
+
+    @auth
+        <div class="container-xl d-print-none">
+            @include('partials.announcement-banner')
+        </div>
+    @endauth
 
     <main class="@yield('main_container_class', 'container-xl') pb-4">
         {{-- Flash messages --}}
