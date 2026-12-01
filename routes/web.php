@@ -79,6 +79,15 @@ Route::middleware('auth')->group(function () {
         Route::post('/prune', [\App\Http\Controllers\Admin\BackupController::class, 'prune'])->name('prune');
     });
 
+    // Admin & Purchasing Manager: announcements
+    Route::prefix('admin/announcements')->name('admin.announcements.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\AnnouncementController::class, 'index'])->name('index');
+        Route::post('/', [\App\Http\Controllers\Admin\AnnouncementController::class, 'store'])->name('store');
+        Route::put('/{announcement}', [\App\Http\Controllers\Admin\AnnouncementController::class, 'update'])->name('update');
+        Route::patch('/{announcement}/toggle', [\App\Http\Controllers\Admin\AnnouncementController::class, 'toggle'])->name('toggle');
+        Route::delete('/{announcement}', [\App\Http\Controllers\Admin\AnnouncementController::class, 'destroy'])->name('destroy');
+    });
+
     // ── Costing Module (Isolated) ──────────────────────────
     Route::middleware('costing.access')->prefix('costing')->name('costing.')->group(function () {
         Route::get('/', [App\Http\Controllers\Costing\CostingController::class, 'index'])->name('index');
