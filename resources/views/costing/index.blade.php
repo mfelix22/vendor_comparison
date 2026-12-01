@@ -66,7 +66,7 @@
                     <div class="input-group input-group-sm">
                         <span class="input-group-text bg-light border-end-0"><i class="bi bi-search text-muted"></i></span>
                         <input type="text" name="search" class="form-control border-start-0"
-                            placeholder="Search by Costing No, Customer / Instansi..." value="{{ request('search') }}">
+                            placeholder="Search by Costing No, Customer, Nama SMD..." value="{{ request('search') }}">
                     </div>
                     <button type="submit" class="btn btn-sm btn-secondary">Search</button>
                     @if (request('search'))
@@ -123,6 +123,7 @@
                                     <div>TANGGAL REVISI</div>
                                     <div class="text-muted fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.02em;">FPH</div>
                                 </th>
+                                <th class="py-2 text-nowrap">Nama SMD</th>
                                 <th class="text-center py-2 text-nowrap">
                                     <div>TANGGAL EMAIL</div>
                                     <div class="text-muted fw-semibold" style="font-size: 0.68rem; letter-spacing: 0.02em;">KE SMD</div>
@@ -217,6 +218,9 @@
                                     </td>
                                     <td class="text-center small text-nowrap">
                                         {{ $costing->tanggal_revisi_fph ? $costing->tanggal_revisi_fph->format('d M Y') : '—' }}
+                                    </td>
+                                    <td class="text-nowrap">
+                                        <span class="small">{{ $costing->smd ?: '—' }}</span>
                                     </td>
                                     <td class="text-center small text-nowrap">
                                         {{ $costing->tanggal_email_smd ? $costing->tanggal_email_smd->format('d M Y') : '—' }}

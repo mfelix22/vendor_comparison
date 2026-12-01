@@ -36,6 +36,7 @@ class CostingController extends Controller
             $query->where(function ($q) use ($search) {
                 $q->where('costing_number', 'like', "%{$search}%")
                   ->orWhere('customer_name', 'like', "%{$search}%")
+                  ->orWhere('smd', 'like', "%{$search}%")
                   ->orWhere('notes', 'like', "%{$search}%");
             });
         }

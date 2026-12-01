@@ -171,7 +171,7 @@
             ? 'data:image/png;base64,' . base64_encode(file_get_contents($logoPath))
             : null;
         // Only show Pricelist Original column if at least one row has a non-zero value
-        $showPricelistCol = collect($vpRows)->contains(fn($r) => !empty($r['pricelist_original']) && (float)$r['pricelist_original'] > 0);
+        $showPricelistCol = collect($vpRows)->contains(fn($r) => !empty($r['pricelist_original']) && (float) $r['pricelist_original'] > 0);
     @endphp
 
     <table class="header-table">
@@ -208,7 +208,7 @@
                 <th rowspan="2" style="width:30px">Qty</th>
                 <th rowspan="2" style="width:30px">UoM</th>
                 @if ($showPricelistCol)
-                <th rowspan="2" style="width:80px">Pricelist Original</th>
+                    <th rowspan="2" style="width:80px">Pricelist Original</th>
                 @endif
                 @if (!empty($vendors))
                     <th colspan="{{ count($vendors) }}" style="background:#e0e0e0;">MITRA BISNIS</th>
@@ -252,6 +252,8 @@
                     $rl = $rfqProductLines[$ri] ?? null;
                     $pCode = !empty($row['product_code']) ? $row['product_code'] : ($rl ? $rl['product_code'] ?? '' : '');
                     $pName = !empty($row['product_name']) ? $row['product_name'] : ($rl ? $rl['name'] : '');
+                    $pDesc = !empty($row['product_description']) ? $row['product_description'] : ($rl ? $rl['name'] ?? '' : '');
+                    $clvpProductName = \App\Models\VendorComparison::formatClvpProductName((string) $pName, (string) $pDesc);
                 @endphp
                 <tr>
                     <td class="text-center">{{ $ri + 1 }}</td>
@@ -260,13 +262,13 @@
                             <span
                                 style="background:#6c757d;color:#fff;padding:1px 5px;border-radius:3px;font-size:8px;margin-right:3px;">{{ $pCode }}</span>
                         @endif
-                        {{ $pName }}
+                        {{ $clvpProductName }}
                     </td>
                     <td class="text-center text-muted" style="font-size:9px;">{{ $pCode }}</td>
                     <td class="text-center">{{ $row['qty'] ?? '' }}</td>
                     <td class="text-center">{{ $row['uom'] ?? '' }}</td>
                     @if ($showPricelistCol)
-                    <td class="text-right">{{ number_format($row['pricelist_original'] ?? 0, 0, ',', '.') }}</td>
+                        <td class="text-right">{{ number_format($row['pricelist_original'] ?? 0, 0, ',', '.') }}</td>
                     @endif
                     @foreach ($vendors as $vi => $v)
                         @php
@@ -277,10 +279,10 @@
                             preg_match('/[\d.]+/', $v['discount'] ?? '', $dm);
                             $dRate = isset($dm[0]) ? (float) $dm[0] / 100 : 0;
                             // Backward-compat: old sparepart stored base price. If price ≈ pricelist, apply discount.
-                            $isBasePrice = $pricelist > 0 && $price !== null && abs((float)$price - $pricelist) < 2;
+                            $isBasePrice = $pricelist > 0 && $price !== null && abs((float) $price - $pricelist) < 2;
                             $displayPrice = ($dType === 'percent' && $isBasePrice)
-                                ? (float)$price * (1 - $dRate)
-                                : (float)$price;
+                                ? (float) $price * (1 - $dRate)
+                                : (float) $price;
                         @endphp
                         <td class="text-right {{ $isRec ? 'rec-cell' : '' }}">
                             @if ($price === null || $price === '' || $price == 0)
@@ -301,7 +303,8 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    @if ($showPricelistCol)<td></td>@endif
+                    @if ($showPricelistCol)
+                    <td></td>@endif
                     @foreach ($vendors as $v)
                         @php
                             $isRec = ($v['name'] ?? '') === $comparison->selected_vendor;
@@ -327,7 +330,8 @@
                     <td></td>
                     <td></td>
                     <td></td>
-                    @if ($showPricelistCol)<td></td>@endif
+                    @if ($showPricelistCol)
+                    <td></td>@endif
                     @foreach ($vendors as $v)
                         <td></td>
                     @endforeach
@@ -338,15 +342,15 @@
             <tr class="total-row">
                 <td colspan="5" class="text-right">TOTAL</td>
                 @if ($showPricelistCol)
-                <td class="text-right">
-                    @php 
-                        $origTotal = 0;
-                        foreach ($vpRows as $row) {
-                            $origTotal += (float)($row['pricelist_original'] ?? 0) * (float)($row['qty'] ?? 1);
-                        }
-                    @endphp
-                    {{ $currency }}{{ number_format($origTotal, 0, ',', '.') }}
-                </td>
+                    <td class="text-right">
+                        @php 
+                                                                                                                                                                                                                                                                                                                        $origTotal = 0;
+                            foreach ($vpRows as $row) {
+                                $origTotal += (float) ($row['pricelist_original'] ?? 0) * (float) ($row['qty'] ?? 1);
+                            }
+                        @endphp
+                        {{ $currency }}{{ number_format($origTotal, 0, ',', '.') }}
+                    </td>
                 @endif
                 @foreach ($vendors as $vi => $v)
                     @php
@@ -398,12 +402,14 @@
             @php $hasIndentDuration = collect($vendors)->contains(fn($v) => !empty($v['indent_duration'])); @endphp
             @if ($hasIndentDuration)
                 <tr>
-                    <td colspan="{{ $showPricelistCol ? 6 : 5 }}" style="font-size:9px; font-style:italic; color:#c05c00;">Durasi Indent</td>
+                    <td colspan="{{ $showPricelistCol ? 6 : 5 }}" style="font-size:9px; font-style:italic; color:#c05c00;">
+                        Durasi Indent</td>
                     @foreach ($vendors as $v)
                         @php $isRec = ($v['name'] ?? '') === $comparison->selected_vendor; @endphp
                         <td class="{{ $isRec ? 'rec-cell' : '' }}"
                             style="font-size:9px; text-align:center; color:#c05c00; font-weight:bold;">
-                            {{ $v['indent_duration'] ?? '' }}</td>
+                            {{ $v['indent_duration'] ?? '' }}
+                        </td>
                     @endforeach
                 </tr>
             @endif
@@ -429,7 +435,8 @@
                                 $top .= ' Hari';
                             }
                         @endphp
-                        {{ $top }}</td>
+                        {{ $top }}
+                    </td>
                 @endforeach
             </tr>
 
@@ -453,18 +460,18 @@
     </div>
 
     {{-- @if ($comparison->isApproved())
-        <div class="sig-row">
-            <div class="sig-box">
-                Disetujui Supervisor,<br><br><br>
-                ({{ $comparison->supervisor->name ?? '—' }})<br>
-                <small>{{ $comparison->supervisor_approved_at?->format('d/m/Y') }}</small>
-            </div>
-            <div class="sig-box">
-                Disetujui Manager,<br><br><br>
-                ({{ $comparison->manager->name ?? '—' }})<br>
-                <small>{{ $comparison->manager_approved_at?->format('d/m/Y') }}</small>
-            </div>
+    <div class="sig-row">
+        <div class="sig-box">
+            Disetujui Supervisor,<br><br><br>
+            ({{ $comparison->supervisor->name ?? '—' }})<br>
+            <small>{{ $comparison->supervisor_approved_at?->format('d/m/Y') }}</small>
         </div>
+        <div class="sig-box">
+            Disetujui Manager,<br><br><br>
+            ({{ $comparison->manager->name ?? '—' }})<br>
+            <small>{{ $comparison->manager_approved_at?->format('d/m/Y') }}</small>
+        </div>
+    </div>
     @endif --}}
 
 </body>

@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Costing;
 use App\Models\CostingVehicle;
+use Carbon\Carbon;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Style\Alignment;
@@ -831,11 +832,16 @@ class CostingExportService
     {
         $parts = explode('-', $monthYear);
         $year  = !empty($parts[0]) && is_numeric($parts[0]) ? (int) $parts[0] : (int) date('Y');
-        $month = !empty($parts[1]) && is_numeric($parts[1]) ? (int) $parts[1] : (int) date('m');
+        $month = !empty($parts[1]) && is_numeric($parts[1]) && (int) $parts[1] >= 1 && (int) $parts[1] <= 12
+            ? (int) $parts[1]
+            : (int) date('m');
+
+        $startDate = Carbon::createFromDate($year, $month, 1)->startOfMonth()->toDateString();
+        $endDate   = Carbon::createFromDate($year, $month, 1)->endOfMonth()->toDateString();
 
         $costings = Costing::with(['creator', 'vehicles'])
-            ->whereYear('created_at', $year)
-            ->whereMonth('created_at', $month)
+            ->whereBetween('tanggal_fph', [$startDate, $endDate])
+            ->orderBy('tanggal_fph', 'asc')
             ->orderBy('created_at', 'asc')
             ->get();
 
@@ -854,7 +860,7 @@ class CostingExportService
 
         // Title Block
         $sheet->setCellValue('A1', 'LAPORAN DAFTAR COSTING BULANAN');
-        $sheet->setCellValue('A2', "Periode: {$namaBulan} | Dicetak: " . now()->format('d/m/Y H:i') . " | Total: " . $costings->count() . ' Costing');
+        $sheet->setCellValue('A2', "Periode Tgl FPH: {$namaBulan} | Dicetak: " . now()->format('d/m/Y H:i') . " | Total: " . $costings->count() . ' Costing');
         $sheet->getStyle('A1')->getFont()->setBold(true)->setSize(14)->getColor()->setRGB('1E3A8A');
         $sheet->getStyle('A2')->getFont()->setItalic(true)->setSize(10)->getColor()->setRGB('4B5563');
 
@@ -871,8 +877,9 @@ class CostingExportService
             'I4' => 'CREATED DATE',
             'J4' => 'TANGGAL FPH',
             'K4' => 'TANGGAL REVISI FPH',
-            'L4' => 'TANGGAL EMAIL KE SMD',
-            'M4' => 'STATUS',
+            'L4' => 'NAMA SMD',
+            'M4' => 'TANGGAL EMAIL KE SMD',
+            'N4' => 'STATUS',
         ];
 
         foreach ($headers as $cell => $val) {
@@ -880,9 +887,9 @@ class CostingExportService
         }
 
         // Header Styling
-        $sheet->getStyle('A4:M4')->getFont()->setBold(true)->setSize(10)->getColor()->setRGB('FFFFFF');
-        $sheet->getStyle('A4:M4')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('1E3A8A');
-        $sheet->getStyle('A4:M4')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER)->setVertical(Alignment::VERTICAL_CENTER);
+        $sheet->getStyle('A4:N4')->getFont()->setBold(true)->setSize(10)->getColor()->setRGB('FFFFFF');
+        $sheet->getStyle('A4:N4')->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('1E3A8A');
+        $sheet->getStyle('A4:N4')->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER)->setVertical(Alignment::VERTICAL_CENTER);
         $sheet->getRowDimension(4)->setRowHeight(28);
 
         $thinBorder = [
@@ -929,8 +936,9 @@ class CostingExportService
             $sheet->setCellValue("I{$rowIdx}", $costing->created_at->format('d/m/Y H:i'));
             $sheet->setCellValue("J{$rowIdx}", $costing->tanggal_fph ? $costing->tanggal_fph->format('d/m/Y') : '—');
             $sheet->setCellValue("K{$rowIdx}", $costing->tanggal_revisi_fph ? $costing->tanggal_revisi_fph->format('d/m/Y') : '—');
-            $sheet->setCellValue("L{$rowIdx}", $costing->tanggal_email_smd ? $costing->tanggal_email_smd->format('d/m/Y') : '—');
-            $sheet->setCellValue("M{$rowIdx}", $statusLabel);
+            $sheet->setCellValue("L{$rowIdx}", $costing->smd ?: '—');
+            $sheet->setCellValue("M{$rowIdx}", $costing->tanggal_email_smd ? $costing->tanggal_email_smd->format('d/m/Y') : '—');
+            $sheet->setCellValue("N{$rowIdx}", $statusLabel);
 
             // Row alignment & formatting
             $sheet->getStyle("A{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
@@ -939,22 +947,22 @@ class CostingExportService
             $sheet->getStyle("D{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getStyle("E{$rowIdx}:F{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
             $sheet->getStyle("G{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_RIGHT);
-            $sheet->getStyle("I{$rowIdx}:L{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
-            $sheet->getStyle("M{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("I{$rowIdx}:K{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
+            $sheet->getStyle("M{$rowIdx}:N{$rowIdx}")->getAlignment()->setHorizontal(Alignment::HORIZONTAL_CENTER);
 
             // Zebra striping
             if ($rowIdx % 2 === 0) {
-                $sheet->getStyle("A{$rowIdx}:M{$rowIdx}")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('F9FAFB');
+                $sheet->getStyle("A{$rowIdx}:N{$rowIdx}")->getFill()->setFillType(Fill::FILL_SOLID)->getStartColor()->setRGB('F9FAFB');
             }
 
             $rowIdx++;
         }
 
         $lastRow = max(5, $rowIdx - 1);
-        $sheet->getStyle("A4:M{$lastRow}")->applyFromArray($thinBorder);
+        $sheet->getStyle("A4:N{$lastRow}")->applyFromArray($thinBorder);
 
         // Auto column widths
-        foreach (range('A', 'M') as $col) {
+        foreach (range('A', 'N') as $col) {
             $sheet->getColumnDimension($col)->setAutoSize(true);
         }
 
