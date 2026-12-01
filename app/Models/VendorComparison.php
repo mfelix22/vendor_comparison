@@ -6,6 +6,15 @@ use Illuminate\Database\Eloquent\Model;
 
 class VendorComparison extends Model
 {
+    /**
+     * Generic products that require appending their line description in CLVP
+     * ("Nama Barang - Deskripsi"). Add future product names here in uppercase.
+     */
+    public const CLVP_DESCRIPTION_PRODUCTS = [
+        'GA',
+        'TONER',
+    ];
+
     protected $fillable = [
         'comparison_code',
         'po_id',
@@ -187,6 +196,33 @@ class VendorComparison extends Model
     public static function normalizeDescription(string $desc): string
     {
         return preg_replace('/\s+/', ' ', strtolower(trim($desc)));
+    }
+
+    /**
+     * Format product name for CLVP display (web, PDF, and preview modal).
+     * Isolated strictly to products listed in self::CLVP_DESCRIPTION_PRODUCTS.
+     */
+    public static function formatClvpProductName(string $productName, ?string $description = null): string
+    {
+        $trimmedName = trim($productName);
+        if (!in_array(strtoupper($trimmedName), self::CLVP_DESCRIPTION_PRODUCTS, true)) {
+            return $productName;
+        }
+
+        $cleanDesc = trim((string) preg_replace('/^\[[^\]]*\]\s*/', '', trim((string) $description)));
+        if ($cleanDesc === '' || strcasecmp($cleanDesc, $trimmedName) === 0) {
+            return $productName;
+        }
+
+        // Strip redundant leading product name (and optional "-" or ":") e.g. "TONER 80A" -> "TONER - 80A"
+        $pattern = '/^' . preg_quote($trimmedName, '/') . '(?:\s*[-:]\s*|\s+)/i';
+        $strippedDesc = trim((string) preg_replace($pattern, '', $cleanDesc));
+
+        if ($strippedDesc === '') {
+            return $productName;
+        }
+
+        return $trimmedName . ' - ' . $strippedDesc;
     }
 
     public function statusLabel(): string

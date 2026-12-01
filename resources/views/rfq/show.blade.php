@@ -263,12 +263,14 @@
                                                             : $line['product_id'][1];
                                                         // Description = line text if it differs from the resolved name
                                                         $pDesc = $line['name'] !== $pName ? $line['name'] : '';
+                                                        $clvpProductName = \App\Models\VendorComparison::formatClvpProductName((string) $pName, (string) $pDesc);
                                                         $uom = is_array($line['product_uom'])
                                                             ? $line['product_uom'][1]
                                                             : '';
                                                     @endphp
                                                     <tr data-row="{{ $lineIdx }}" data-pricelist="{{ $line['price_unit'] }}"
-                                                        data-linename="{{ $line['name'] ?? '' }}">
+                                                        data-linename="{{ $line['name'] ?? '' }}"
+                                                        data-clvp-name="{{ $clvpProductName }}">
                                                         <td class="text-center">{{ $lineIdx + 1 }}</td>
                                                         <td>
                                                             <div class="fw-semibold">{{ $pName }}</div>
@@ -1319,7 +1321,7 @@
                                     prices.push(pinp ? parseFloat(pinp.value) || 0 : 0);
                                 });
                                 rows.push({
-                                    name: nameEl ? nameEl.textContent.trim() : '',
+                                    name: tr.dataset.clvpName || (nameEl ? nameEl.textContent.trim() : ''),
                                     code: codeInp ? codeInp.value : '',
                                     desc: descInp ? descInp.value : '',
                                     qty: qtyInp ? parseFloat(qtyInp.value) || 1 : 1,

@@ -14,13 +14,17 @@
 
     {{-- Revision Switcher (when multiple comparisons exist for this PO) --}}
     @if (isset($allRevisions) && $allRevisions->count() > 1)
-        <div class="card mb-3 shadow-sm border-0" style="background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%); border-left: 5px solid #0d9488 !important;">
+        <div class="card mb-3 shadow-sm border-0"
+            style="background: linear-gradient(135deg, #f0fdfa 0%, #e6fffa 100%); border-left: 5px solid #0d9488 !important;">
             <div class="card-body py-2 px-3 d-flex flex-wrap align-items-center justify-content-between gap-2">
                 <div class="d-flex align-items-center gap-2">
                     <i class="bi bi-clock-history fs-5" style="color: #0d9488;"></i>
                     <div>
-                        <div class="fw-bold text-dark" style="font-size: 0.88rem;">Riwayat Versi Komparasi (PO: {{ $comparison->po_name }})</div>
-                        <div class="text-muted small" style="font-size: 0.76rem;">Terdapat {{ $allRevisions->count() }} versi komparasi untuk pengadaan ini (bisa beralih versi di sebelah kanan):</div>
+                        <div class="fw-bold text-dark" style="font-size: 0.88rem;">Riwayat Versi Komparasi (PO:
+                            {{ $comparison->po_name }})
+                        </div>
+                        <div class="text-muted small" style="font-size: 0.76rem;">Terdapat {{ $allRevisions->count() }} versi
+                            komparasi untuk pengadaan ini (bisa beralih versi di sebelah kanan):</div>
                     </div>
                 </div>
                 <div class="btn-group btn-group-sm shadow-sm" role="group">
@@ -30,9 +34,9 @@
                             $label = $idx === 0 ? 'Comparison 1 (Original)' : ($allRevisions->count() === 2 ? 'Comparison Revisi' : 'Comparison Revisi ' . $idx);
                         @endphp
                         <a href="{{ route('comparisons.show', $rev) }}"
-                           class="btn {{ $isCurrent ? 'text-white fw-bold' : 'btn-outline-secondary bg-white' }}"
-                           style="{{ $isCurrent ? 'background-color: #0d9488; border-color: #0d9488;' : '' }}"
-                           title="{{ $rev->comparison_code }} ({{ $rev->statusLabel() }})">
+                            class="btn {{ $isCurrent ? 'text-white fw-bold' : 'btn-outline-secondary bg-white' }}"
+                            style="{{ $isCurrent ? 'background-color: #0d9488; border-color: #0d9488;' : '' }}"
+                            title="{{ $rev->comparison_code }} ({{ $rev->statusLabel() }})">
                             <i class="bi {{ $isCurrent ? 'bi-check-circle-fill' : 'bi-file-earmark-text' }} me-1"></i>
                             {{ $label }}
                             <span class="badge {{ $rev->statusBadgeClass() }} ms-1" style="font-size: 0.68rem;">
@@ -107,22 +111,26 @@
                 </button>
             </li>
         </ul>
-        
+
         <div class="btn-group mb-2">
             @if (!empty($prevId))
-                <a href="{{ route('comparisons.show', ['comparison' => $prevId] + (!empty($statusFilter) ? ['status' => $statusFilter] : [])) }}" class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3" style="line-height: 1;">
+                <a href="{{ route('comparisons.show', ['comparison' => $prevId] + (!empty($statusFilter) ? ['status' => $statusFilter] : [])) }}"
+                    class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3" style="line-height: 1;">
                     <i class="bi bi-chevron-left"></i>
                 </a>
             @else
-                <button class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3 disabled" style="line-height: 1;"><i class="bi bi-chevron-left"></i></button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3 disabled" style="line-height: 1;"><i
+                        class="bi bi-chevron-left"></i></button>
             @endif
 
             @if (!empty($nextId))
-                <a href="{{ route('comparisons.show', ['comparison' => $nextId] + (!empty($statusFilter) ? ['status' => $statusFilter] : [])) }}" class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3" style="line-height: 1;">
+                <a href="{{ route('comparisons.show', ['comparison' => $nextId] + (!empty($statusFilter) ? ['status' => $statusFilter] : [])) }}"
+                    class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3" style="line-height: 1;">
                     <i class="bi bi-chevron-right"></i>
                 </a>
             @else
-                <button class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3 disabled" style="line-height: 1;"><i class="bi bi-chevron-right"></i></button>
+                <button class="btn btn-sm btn-outline-secondary fw-bold fs-5 px-3 disabled" style="line-height: 1;"><i
+                        class="bi bi-chevron-right"></i></button>
             @endif
         </div>
     </div>
@@ -130,7 +138,7 @@
     <div class="tab-content">
 
         {{-- ════════════════════════════════════════════════════════ --}}
-        {{-- TAB 1: APPROVAL WORKFLOW                                 --}}
+        {{-- TAB 1: APPROVAL WORKFLOW --}}
         {{-- ════════════════════════════════════════════════════════ --}}
         <div class="tab-pane fade show active" id="tabApproval">
             <div class="row g-4">
@@ -159,8 +167,7 @@
                             {{-- Edit button for creator while pending supervisor --}}
                             @if ($comparison->isEditableBy(Auth::user()))
                                 <div class="mb-3">
-                                    <a href="{{ route('comparisons.edit', $comparison) }}"
-                                        class="btn btn-warning btn-sm w-100">
+                                    <a href="{{ route('comparisons.edit', $comparison) }}" class="btn btn-warning btn-sm w-100">
                                         <i class="bi bi-pencil-square me-1"></i>Edit CLVP
                                     </a>
                                 </div>
@@ -179,7 +186,8 @@
                                     <div>
                                         <div class="fw-semibold small">Submitted</div>
                                         <div class="text-muted small">{{ $comparison->creator->name ?? '—' }}</div>
-                                        <div class="text-muted small">{{ $comparison->created_at?->format('d M Y H:i') ?? '—' }}
+                                        <div class="text-muted small">
+                                            {{ $comparison->created_at?->format('d M Y H:i') ?? '—' }}
                                         </div>
                                         @if ($comparison->notes)
                                             <div class="mt-1 p-2 bg-light rounded small fst-italic">
@@ -194,13 +202,16 @@
                                 <li class="d-flex gap-3 mb-3">
                                     <div class="text-center" style="width:28px">
                                         @if ($comparison->supervisor_approved_at)
-                                            <span class="badge bg-success rounded-circle p-2"><i class="bi bi-check-lg"></i></span>
+                                            <span class="badge bg-success rounded-circle p-2"><i
+                                                    class="bi bi-check-lg"></i></span>
                                         @elseif($comparison->isRejected() && $comparison->rejectedBy?->isSupervisor())
                                             <span class="badge bg-danger rounded-circle p-2"><i class="bi bi-x-lg"></i></span>
                                         @elseif($comparison->isPendingSupervisor())
-                                            <span class="badge bg-warning rounded-circle p-2"><i class="bi bi-hourglass-split"></i></span>
+                                            <span class="badge bg-warning rounded-circle p-2"><i
+                                                    class="bi bi-hourglass-split"></i></span>
                                         @else
-                                            <span class="badge bg-secondary rounded-circle p-2"><i class="bi bi-dash"></i></span>
+                                            <span class="badge bg-secondary rounded-circle p-2"><i
+                                                    class="bi bi-dash"></i></span>
                                         @endif
                                         <div style="width:2px;height:30px;background:#e5e7eb;margin:4px auto"></div>
                                     </div>
@@ -208,9 +219,13 @@
                                         <div class="fw-semibold small">Supervisor Approval</div>
                                         @if ($comparison->supervisor_approved_at)
                                             <div class="text-muted small">{{ $comparison->supervisor->name ?? '—' }}</div>
-                                            <div class="text-muted small">{{ $comparison->supervisor_approved_at->format('d M Y H:i') }}</div>
+                                            <div class="text-muted small">
+                                                {{ $comparison->supervisor_approved_at->format('d M Y H:i') }}
+                                            </div>
                                             @if ($comparison->supervisor_notes)
-                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">{{ $comparison->supervisor_notes }}</div>
+                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">
+                                                    {{ $comparison->supervisor_notes }}
+                                                </div>
                                             @endif
                                         @elseif($comparison->isPendingSupervisor())
                                             <div class="text-warning small">Waiting for approval…</div>
@@ -226,13 +241,16 @@
                                 <li class="d-flex gap-3 {{ $comparison->isKaroseri() ? 'mb-3' : '' }}">
                                     <div class="text-center" style="width:28px">
                                         @if ($comparison->manager_approved_at)
-                                            <span class="badge bg-success rounded-circle p-2"><i class="bi bi-check-lg"></i></span>
+                                            <span class="badge bg-success rounded-circle p-2"><i
+                                                    class="bi bi-check-lg"></i></span>
                                         @elseif($comparison->isRejected() && $comparison->rejectedBy?->isManager())
                                             <span class="badge bg-danger rounded-circle p-2"><i class="bi bi-x-lg"></i></span>
                                         @elseif($comparison->isPendingManager())
-                                            <span class="badge bg-warning rounded-circle p-2"><i class="bi bi-hourglass-split"></i></span>
+                                            <span class="badge bg-warning rounded-circle p-2"><i
+                                                    class="bi bi-hourglass-split"></i></span>
                                         @else
-                                            <span class="badge bg-secondary rounded-circle p-2"><i class="bi bi-dash"></i></span>
+                                            <span class="badge bg-secondary rounded-circle p-2"><i
+                                                    class="bi bi-dash"></i></span>
                                         @endif
                                         @if ($comparison->isKaroseri())
                                             <div style="width:2px;height:30px;background:#e5e7eb;margin:4px auto"></div>
@@ -242,14 +260,20 @@
                                         <div class="fw-semibold small">Manager Approval</div>
                                         @if ($comparison->manager_approved_at)
                                             <div class="text-muted small">{{ $comparison->manager->name ?? '—' }}</div>
-                                            <div class="text-muted small">{{ $comparison->manager_approved_at->format('d M Y H:i') }}</div>
+                                            <div class="text-muted small">
+                                                {{ $comparison->manager_approved_at->format('d M Y H:i') }}
+                                            </div>
                                             @if ($comparison->isBypassed())
                                                 <div class="mt-1">
                                                     <span class="badge bg-warning text-dark">Manager bypass</span>
                                                 </div>
-                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">{{ $comparison->bypass_reason }}</div>
+                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">
+                                                    {{ $comparison->bypass_reason }}
+                                                </div>
                                             @elseif ($comparison->manager_notes)
-                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">{{ $comparison->manager_notes }}</div>
+                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">
+                                                    {{ $comparison->manager_notes }}
+                                                </div>
                                             @endif
                                         @elseif($comparison->isPendingManager())
                                             <div class="text-warning small">Waiting for approval…</div>
@@ -261,31 +285,40 @@
 
                                 {{-- Step 5: Controller Acknowledgement (KAROSERI only) --}}
                                 @if ($comparison->isKaroseri())
-                                <li class="d-flex gap-3">
-                                    <div class="text-center" style="width:28px">
-                                        @if ($comparison->isAcknowledgedByController())
-                                            <span class="badge rounded-circle p-2 text-white" style="background:#0d9488"><i class="bi bi-eye-fill"></i></span>
-                                        @elseif ($comparison->isApproved())
-                                            <span class="badge rounded-circle p-2 text-white" style="background:#0d9488; opacity:.4"><i class="bi bi-hourglass-split"></i></span>
-                                        @else
-                                            <span class="badge bg-secondary rounded-circle p-2"><i class="bi bi-dash"></i></span>
-                                        @endif
-                                    </div>
-                                    <div>
-                                        <div class="fw-semibold small">Controller — Mengetahui</div>
-                                        @if ($comparison->isAcknowledgedByController())
-                                            <div class="small" style="color:#0d9488">{{ $comparison->controller->name ?? '—' }}</div>
-                                            <div class="text-muted small">{{ $comparison->controller_acknowledged_at->format('d M Y H:i') }}</div>
-                                            @if ($comparison->controller_notes)
-                                                <div class="mt-1 p-2 bg-light rounded small fst-italic">{{ $comparison->controller_notes }}</div>
+                                    <li class="d-flex gap-3">
+                                        <div class="text-center" style="width:28px">
+                                            @if ($comparison->isAcknowledgedByController())
+                                                <span class="badge rounded-circle p-2 text-white" style="background:#0d9488"><i
+                                                        class="bi bi-eye-fill"></i></span>
+                                            @elseif ($comparison->isApproved())
+                                                <span class="badge rounded-circle p-2 text-white"
+                                                    style="background:#0d9488; opacity:.4"><i
+                                                        class="bi bi-hourglass-split"></i></span>
+                                            @else
+                                                <span class="badge bg-secondary rounded-circle p-2"><i
+                                                        class="bi bi-dash"></i></span>
                                             @endif
-                                        @elseif ($comparison->isApproved())
-                                            <div class="small" style="color:#0d9488; opacity:.7">Pending acknowledgement…</div>
-                                        @else
-                                            <div class="text-muted small">—</div>
-                                        @endif
-                                    </div>
-                                </li>
+                                        </div>
+                                        <div>
+                                            <div class="fw-semibold small">Controller — Mengetahui</div>
+                                            @if ($comparison->isAcknowledgedByController())
+                                                <div class="small" style="color:#0d9488">{{ $comparison->controller->name ?? '—' }}
+                                                </div>
+                                                <div class="text-muted small">
+                                                    {{ $comparison->controller_acknowledged_at->format('d M Y H:i') }}
+                                                </div>
+                                                @if ($comparison->controller_notes)
+                                                    <div class="mt-1 p-2 bg-light rounded small fst-italic">
+                                                        {{ $comparison->controller_notes }}
+                                                    </div>
+                                                @endif
+                                            @elseif ($comparison->isApproved())
+                                                <div class="small" style="color:#0d9488; opacity:.7">Pending acknowledgement…</div>
+                                            @else
+                                                <div class="text-muted small">—</div>
+                                            @endif
+                                        </div>
+                                    </li>
                                 @endif
                             </ul>
 
@@ -315,37 +348,52 @@
                     @if ($comparison->isCancellableBy(Auth::user()))
                         <div class="card border-warning-subtle shadow-sm mt-3">
                             <div class="card-header py-2 bg-light border-bottom">
-                                <h6 class="mb-0 fw-bold text-dark"><i class="bi bi-gear-wide-connected me-2 text-warning"></i>Tindakan Manager (Revisi / Pembatalan)</h6>
+                                <h6 class="mb-0 fw-bold text-dark"><i
+                                        class="bi bi-gear-wide-connected me-2 text-warning"></i>Tindakan Manager (Revisi /
+                                    Pembatalan)</h6>
                             </div>
                             <div class="card-body">
-                                <p class="text-muted small mb-2">Komparasi ini sudah berstatus <strong>Approved</strong>. Anda dapat meminta revisi kepada staff atau membatalkan komparasi secara permanen:</p>
-                                
+                                <p class="text-muted small mb-2">Komparasi ini sudah berstatus <strong>Approved</strong>. Anda
+                                    dapat meminta revisi kepada staff atau membatalkan komparasi secara permanen:</p>
+
                                 {{-- Tab / Toggle between Resubmit vs Cancel --}}
                                 <div class="d-flex gap-2 mb-3">
-                                    <button type="button" class="btn btn-sm btn-warning text-dark active flex-fill" id="btnTabResubmit" onclick="setCancelAction('resubmit')">
+                                    <button type="button" class="btn btn-sm btn-warning text-dark active flex-fill"
+                                        id="btnTabResubmit" onclick="setCancelAction('resubmit')">
                                         <i class="bi bi-arrow-repeat me-1"></i> Minta Resubmit (Revisi)
                                     </button>
-                                    <button type="button" class="btn btn-sm btn-outline-danger flex-fill" id="btnTabCancel" onclick="setCancelAction('cancel')">
+                                    <button type="button" class="btn btn-sm btn-outline-danger flex-fill" id="btnTabCancel"
+                                        onclick="setCancelAction('cancel')">
                                         <i class="bi bi-x-circle me-1"></i> Batal Permanen
                                     </button>
                                 </div>
 
-                                <form method="POST" action="{{ route('comparisons.cancel', $comparison) }}" id="formCancelAction">
+                                <form method="POST" action="{{ route('comparisons.cancel', $comparison) }}"
+                                    id="formCancelAction">
                                     @csrf
                                     <input type="hidden" name="action_type" id="cancelActionType" value="resubmit">
 
                                     <div id="resubmitInfoAlert" class="alert alert-warning py-2 small mb-2">
-                                        <i class="bi bi-info-circle me-1"></i> Staff pembuat (<strong>{{ $comparison->creator->name ?? 'Staff' }}</strong>) akan diminta mengajukan <strong>Comparison Revisi</strong>. Seluruh data vendor lama akan otomatis terisi agar staff tidak perlu mengetik dari nol. Komparasi saat ini diarsipkan sebagai <strong>Comparison 1</strong>.
+                                        <i class="bi bi-info-circle me-1"></i> Staff pembuat
+                                        (<strong>{{ $comparison->creator->name ?? 'Staff' }}</strong>) akan diminta mengajukan
+                                        <strong>Comparison Revisi</strong>. Seluruh data vendor lama akan otomatis terisi agar
+                                        staff tidak perlu mengetik dari nol. Komparasi saat ini diarsipkan sebagai
+                                        <strong>Comparison 1</strong>.
                                     </div>
                                     <div id="cancelInfoAlert" class="alert alert-danger py-2 small mb-2 d-none">
-                                        <i class="bi bi-exclamation-triangle me-1"></i> Komparasi ini akan <strong>dibatalkan total secara permanen</strong>.
+                                        <i class="bi bi-exclamation-triangle me-1"></i> Komparasi ini akan <strong>dibatalkan
+                                            total secara permanen</strong>.
                                     </div>
 
-                                    <label class="form-label fw-semibold small" id="lblReason">Alasan Permintaan Revisi <span class="text-danger">*</span></label>
+                                    <label class="form-label fw-semibold small" id="lblReason">Alasan Permintaan Revisi <span
+                                            class="text-danger">*</span></label>
                                     <textarea name="cancel_reason" class="form-control form-control-sm mb-3" rows="2"
-                                        id="txtCancelReason" placeholder="Tuliskan catatan revisi untuk staff, e.g. Mohon ganti vendor kedua, cari yang bisa TOP 30 hari…" required></textarea>
+                                        id="txtCancelReason"
+                                        placeholder="Tuliskan catatan revisi untuk staff, e.g. Mohon ganti vendor kedua, cari yang bisa TOP 30 hari…"
+                                        required></textarea>
 
-                                    <button type="submit" class="btn btn-warning w-100 fw-semibold text-dark" id="btnSubmitCancelAction">
+                                    <button type="submit" class="btn btn-warning w-100 fw-semibold text-dark"
+                                        id="btnSubmitCancelAction">
                                         <i class="bi bi-arrow-repeat me-2"></i>Kirim Permintaan Resubmit ke Staff
                                     </button>
                                 </form>
@@ -394,8 +442,9 @@
 
                     {{-- Action card (supervisor / manager) --}}
                     @if (
-                        (Auth::user()->isSupervisor() && $comparison->isPendingSupervisor()) ||
-                        (Auth::user()->isManager() && $comparison->isPendingManager()))
+                            (Auth::user()->isSupervisor() && $comparison->isPendingSupervisor()) ||
+                            (Auth::user()->isManager() && $comparison->isPendingManager())
+                        )
                         <div class="card border-warning">
                             <div class="card-header py-2" style="background:#fefce8; border-color:#fde047">
                                 <h6 class="mb-0 text-warning"><i class="bi bi-pencil-square me-2"></i>Your Action Required
@@ -403,11 +452,11 @@
                             </div>
                             <div class="card-body">
                                 {{-- Approve --}}
-                                <form method="POST" action="{{ route('comparisons.approve', $comparison) }}"
-                                    class="mb-3">
+                                <form method="POST" action="{{ route('comparisons.approve', $comparison) }}" class="mb-3">
                                     @csrf
                                     <label class="form-label fw-semibold small">Approval Notes (optional)</label>
-                                    <textarea name="notes" class="form-control form-control-sm mb-2" rows="2" placeholder="Add a comment…"></textarea>
+                                    <textarea name="notes" class="form-control form-control-sm mb-2" rows="2"
+                                        placeholder="Add a comment…"></textarea>
                                     <button type="submit" class="btn btn-success w-100">
                                         <i class="bi bi-check-circle me-2"></i>
                                         @if (Auth::user()->isSupervisor())
@@ -464,14 +513,18 @@
                     @if ($comparison->isApproved() && $comparison->isKaroseri() && Auth::user()->isController() && !$comparison->isAcknowledgedByController())
                         <div class="card mt-3" style="border-color:#0d9488;">
                             <div class="card-header py-2" style="background:#ccfbf1; border-color:#0d9488;">
-                                <h6 class="mb-0" style="color:#0d9488;"><i class="bi bi-eye-fill me-2"></i>Mengetahui — Your Acknowledgement Required</h6>
+                                <h6 class="mb-0" style="color:#0d9488;"><i class="bi bi-eye-fill me-2"></i>Mengetahui — Your
+                                    Acknowledgement Required</h6>
                             </div>
                             <div class="card-body">
-                                <p class="text-muted small mb-2">This KAROSERI comparison has been approved by the Manager. Please acknowledge (Mengetahui) to confirm you have noted it.</p>
+                                <p class="text-muted small mb-2">This KAROSERI comparison has been approved by the Manager.
+                                    Please acknowledge (Mengetahui) to confirm you have noted it.</p>
                                 <form method="POST" action="{{ route('comparisons.acknowledge', $comparison) }}">
                                     @csrf
-                                    <label class="form-label fw-semibold small" style="color:#0d9488;">Notes <span class="text-muted small">(optional)</span></label>
-                                    <textarea name="notes" class="form-control form-control-sm mb-2" rows="2" placeholder="Add any notes (optional)…"></textarea>
+                                    <label class="form-label fw-semibold small" style="color:#0d9488;">Notes <span
+                                            class="text-muted small">(optional)</span></label>
+                                    <textarea name="notes" class="form-control form-control-sm mb-2" rows="2"
+                                        placeholder="Add any notes (optional)…"></textarea>
                                     <button type="submit" class="btn w-100 text-white" style="background:#0d9488;"
                                         onclick="return confirm('Confirm acknowledgement (Mengetahui) for this KAROSERI comparison?')">
                                         <i class="bi bi-check2-all me-2"></i>Mengetahui — Confirm Acknowledgement
@@ -495,7 +548,8 @@
                                         <div>
                                             <div class="fw-semibold small">Posted to Odoo</div>
                                             <div class="text-muted small">
-                                                {{ $comparison->odoo_synced_at->format('d M Y H:i') }}</div>
+                                                {{ $comparison->odoo_synced_at->format('d M Y H:i') }}
+                                            </div>
                                         </div>
                                     </div>
                                 @else
@@ -604,8 +658,7 @@
                                             <i class="bi bi-cpu-fill text-success"></i> System Recommendation
                                         </div>
                                         @if ($systemBestName)
-                                            <div
-                                                class="fw-semibold {{ $choiceMatchesBest ? 'text-success' : 'text-danger' }}">
+                                            <div class="fw-semibold {{ $choiceMatchesBest ? 'text-success' : 'text-danger' }}">
                                                 {{ $systemBestName }}
                                             </div>
                                             @if (!$choiceMatchesBest)
@@ -645,7 +698,7 @@
                                                 @endphp
                                                 <span
                                                     class="badge d-inline-flex align-items-center gap-1
-                                                    {{ $isStaffChoice && $isSysBest ? 'bg-success' : ($isStaffChoice ? 'bg-primary' : ($isSysBest ? 'bg-warning text-dark' : 'bg-light text-dark border')) }}">
+                                                                                                                                                                                                                                    {{ $isStaffChoice && $isSysBest ? 'bg-success' : ($isStaffChoice ? 'bg-primary' : ($isSysBest ? 'bg-warning text-dark' : 'bg-light text-dark border')) }}">
                                                     @if ($isStaffChoice)
                                                         <i class="bi bi-person-check-fill" title="Staff's choice"></i>
                                                     @endif
@@ -654,7 +707,8 @@
                                                     @endif
                                                     {{ $v['name'] }}
                                                     @if ($isLocal)
-                                                        <span class="ms-1" style="font-size:.65rem; color:#15803d; background:#fff; border:1px solid #15803d; border-radius:.2rem; padding:0 3px; display:inline-block">Local</span>
+                                                        <span class="ms-1"
+                                                            style="font-size:.65rem; color:#15803d; background:#fff; border:1px solid #15803d; border-radius:.2rem; padding:0 3px; display:inline-block">Local</span>
                                                     @endif
                                                 </span>
                                             @endforeach
@@ -666,7 +720,9 @@
                                                 price</span>
                                             <span><i class="bi bi-check-circle-fill text-success me-1"></i>Green = Both
                                                 match</span>
-                                            <span><span style="font-size:.65rem; color:#15803d; background:#fff; border:1px solid #15803d; border-radius:.2rem; padding:0 3px; display:inline-block">Local</span> = Master supplier (not in Odoo)</span>
+                                            <span><span
+                                                    style="font-size:.65rem; color:#15803d; background:#fff; border:1px solid #15803d; border-radius:.2rem; padding:0 3px; display:inline-block">Local</span>
+                                                = Master supplier (not in Odoo)</span>
                                         </div>
                                     </div>
                                 @endif
@@ -682,7 +738,8 @@
                             <span class="badge bg-primary px-2 py-1">&#128197; Latest Purchase</span>
                             <span class="ms-auto text-muted small">
                                 <i class="bi bi-info-circle me-1"></i>
-                                Benchmarks (Latest, Best Price per tahun, Highest Price) menggunakan harga nett tax exclude per pc.
+                                Benchmarks (Latest, Best Price per tahun, Highest Price) menggunakan harga nett tax exclude per
+                                pc.
                             </span>
                         </div>
 
@@ -704,17 +761,17 @@
                                 $totalHistoryCount = count($otherRows);
 
                                 // Helper: compute nett price per pc (tax exclude after discount)
-                                $getHistNett = function($r) {
-                                    if (isset($r['nett_price']) && (float)$r['nett_price'] > 0) {
-                                        return (float)$r['nett_price'];
+                                $getHistNett = function ($r) {
+                                    if (isset($r['nett_price']) && (float) $r['nett_price'] > 0) {
+                                        return (float) $r['nett_price'];
                                     }
-                                    $qty = (float)($r['product_qty'] ?? 1);
-                                    $subtotal = (float)($r['price_subtotal'] ?? 0);
+                                    $qty = (float) ($r['product_qty'] ?? 1);
+                                    $subtotal = (float) ($r['price_subtotal'] ?? 0);
                                     if ($qty > 0 && $subtotal > 0) {
                                         return round($subtotal / $qty, 2);
                                     }
-                                    $pu = (float)($r['price_unit'] ?? 0);
-                                    $disc = (float)($r['discount'] ?? 0);
+                                    $pu = (float) ($r['price_unit'] ?? 0);
+                                    $disc = (float) ($r['discount'] ?? 0);
                                     if ($pu > 0 && $disc > 0) {
                                         return round($pu * (1 - ($disc / 100)), 2);
                                     }
@@ -722,13 +779,13 @@
                                 };
 
                                 // Current RFQ line calculations
-                                $currentLineNett = (float)($line['nett_unit_price'] ?? (
-                                    ($line['product_qty'] > 0 && !empty($line['price_subtotal'])) 
-                                        ? round($line['price_subtotal'] / $line['product_qty'], 2) 
-                                        : ((float)$line['price_unit'] * (1 - (((float)($line['discount'] ?? 0)) / 100)))
+                                $currentLineNett = (float) ($line['nett_unit_price'] ?? (
+                                    ($line['product_qty'] > 0 && !empty($line['price_subtotal']))
+                                    ? round($line['price_subtotal'] / $line['product_qty'], 2)
+                                    : ((float) $line['price_unit'] * (1 - (((float) ($line['discount'] ?? 0)) / 100)))
                                 ));
-                                $currentLinePricelist = (float)($line['price_unit'] ?? 0);
-                                $currentLineDiscount = (float)($line['discount'] ?? 0);
+                                $currentLinePricelist = (float) ($line['price_unit'] ?? 0);
+                                $currentLineDiscount = (float) ($line['discount'] ?? 0);
                                 $currentHasDisc = ($currentLineDiscount > 0) || ($currentLinePricelist > 0 && abs($currentLineNett - $currentLinePricelist) > 0.01);
 
                                 // 1. Most recent purchase (by date desc)
@@ -748,7 +805,7 @@
 
                                 $bestPriceByYear = []; // [ year => row ]
                                 foreach ($historyByYear as $yr => $rowsInYear) {
-                                    usort($rowsInYear, function($a, $b) use ($getHistNett) {
+                                    usort($rowsInYear, function ($a, $b) use ($getHistNett) {
                                         $pa = $getHistNett($a);
                                         $pb = $getHistNett($b);
                                         if ($pa == $pb) {
@@ -763,7 +820,7 @@
 
                                 // Overall best price row across all history
                                 $byPriceAsc = $otherRows;
-                                usort($byPriceAsc, function($a, $b) use ($getHistNett) {
+                                usort($byPriceAsc, function ($a, $b) use ($getHistNett) {
                                     $pa = $getHistNett($a);
                                     $pb = $getHistNett($b);
                                     if ($pa == $pb) {
@@ -775,7 +832,7 @@
 
                                 // 3. Highest price purchase in history (highest nett price, most recent date on tie)
                                 $byPriceDesc = $otherRows;
-                                usort($byPriceDesc, function($a, $b) use ($getHistNett) {
+                                usort($byPriceDesc, function ($a, $b) use ($getHistNett) {
                                     $pa = $getHistNett($a);
                                     $pb = $getHistNett($b);
                                     if ($pa == $pb) {
@@ -833,14 +890,16 @@
                                 }
 
                                 // Determine whether standalone Highest Price row is needed
-                                $showWorstRow = $hasVariation 
-                                    && $worstPriceRow 
+                                $showWorstRow = $hasVariation
+                                    && $worstPriceRow
                                     && !empty($worstPriceRow['order_id'])
                                     && !in_array($worstPriceRow['order_id'], $renderedOrderIds)
                                     && $getHistNett($worstPriceRow) > $globalMin;
                             @endphp
-                            <div class="card product-item-card mb-4 shadow-sm" style="border: 2px solid #94a3b8; border-radius: 8px; overflow: hidden;">
-                                <div class="card-header py-2 d-flex align-items-center gap-2 flex-wrap" style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
+                            <div class="card product-item-card mb-4 shadow-sm"
+                                style="border: 2px solid #94a3b8; border-radius: 8px; overflow: hidden;">
+                                <div class="card-header py-2 d-flex align-items-center gap-2 flex-wrap"
+                                    style="background-color: #f1f5f9; border-bottom: 2px solid #cbd5e1;">
                                     <i class="bi bi-box-seam text-secondary"></i>
                                     <span class="badge bg-secondary">{{ $productName }}</span>
                                     <span class="fw-semibold text-dark">{{ $line['name'] }}</span>
@@ -850,12 +909,13 @@
                                         RFQ Unit Price:&nbsp;
                                         <strong @class([
                                             'text-success' => $isCurrentBest,
-                                            'text-danger'  => $isCurrentWorst,
+                                            'text-danger' => $isCurrentWorst,
                                         ])>
                                             {{ $currency }} {{ number_format($currentLineNett, 2, ',', '.') }}
                                         </strong>
                                         @if ($currentHasDisc && $currentLineDiscount > 0)
-                                            <span class="text-danger" style="font-size: 0.72rem;">(-{{ rtrim(rtrim(number_format($currentLineDiscount, 2, ',', '.'), '0'), ',') }}%)</span>
+                                            <span class="text-danger"
+                                                style="font-size: 0.72rem;">(-{{ rtrim(rtrim(number_format($currentLineDiscount, 2, ',', '.'), '0'), ',') }}%)</span>
                                         @endif
                                     </span>
                                 </div>
@@ -880,11 +940,14 @@
                                                         <i class="bi bi-star-fill text-warning me-1"></i>{{ $rfqVendorNm }}
                                                     </td>
                                                     <td class="text-center fw-bold">
-                                                        <div>{{ $currency }} {{ number_format($currentLineNett, 2, ',', '.') }}</div>
+                                                        <div>{{ $currency }} {{ number_format($currentLineNett, 2, ',', '.') }}
+                                                        </div>
                                                         @if ($currentHasDisc)
                                                             <div class="text-muted small fw-normal" style="font-size: 0.7rem;">
                                                                 @if ($currentLineDiscount > 0)
-                                                                    <span class="text-danger fw-semibold">Disc. {{ rtrim(rtrim(number_format($currentLineDiscount, 2, ',', '.'), '0'), ',') }}%</span> &bull; 
+                                                                    <span class="text-danger fw-semibold">Disc.
+                                                                        {{ rtrim(rtrim(number_format($currentLineDiscount, 2, ',', '.'), '0'), ',') }}%</span>
+                                                                    &bull;
                                                                 @endif
                                                                 List: {{ number_format($currentLinePricelist, 0, ',', '.') }}
                                                             </div>
@@ -912,12 +975,18 @@
                                                         <div class="d-flex align-items-center justify-content-between">
                                                             <div class="d-flex align-items-center gap-2">
                                                                 <i class="bi bi-clock-history text-primary fs-6"></i>
-                                                                <span class="fw-bold text-dark" style="font-size: 0.82rem; letter-spacing: 0.02em;">Purchase History</span>
-                                                                <span class="badge bg-secondary-subtle text-secondary border" style="font-size: 0.68rem; font-weight: 500;">Odoo</span>
+                                                                <span class="fw-bold text-dark"
+                                                                    style="font-size: 0.82rem; letter-spacing: 0.02em;">Purchase
+                                                                    History</span>
+                                                                <span class="badge bg-secondary-subtle text-secondary border"
+                                                                    style="font-size: 0.68rem; font-weight: 500;">Odoo</span>
                                                             </div>
                                                             @if ($totalHistoryCount > 0)
-                                                                <span class="badge bg-white text-secondary border font-monospace shadow-sm" style="font-size: 0.72rem; font-weight: 500;">
-                                                                    <i class="bi bi-receipt me-1"></i>{{ $totalHistoryCount }} past {{ Str::plural('purchase', $totalHistoryCount) }}
+                                                                <span
+                                                                    class="badge bg-white text-secondary border font-monospace shadow-sm"
+                                                                    style="font-size: 0.72rem; font-weight: 500;">
+                                                                    <i class="bi bi-receipt me-1"></i>{{ $totalHistoryCount }} past
+                                                                    {{ Str::plural('purchase', $totalHistoryCount) }}
                                                                 </span>
                                                             @endif
                                                         </div>
@@ -939,18 +1008,22 @@
                                                 @if ($mostRecentRow)
                                                     @php
                                                         $rNett = $getHistNett($mostRecentRow);
-                                                        $rList = (float)($mostRecentRow['price_unit'] ?? 0);
-                                                        $rDisc = (float)($mostRecentRow['discount'] ?? 0);
+                                                        $rList = (float) ($mostRecentRow['price_unit'] ?? 0);
+                                                        $rDisc = (float) ($mostRecentRow['discount'] ?? 0);
                                                         $rHasDisc = ($rDisc > 0) || ($rList > 0 && abs($rNett - $rList) > 0.01);
                                                     @endphp
                                                     <tr class="table-info">
-                                                        <td class="ps-3 fw-semibold" style="box-shadow: inset 4px 0 0 #0d6efd;">{{ $mostRecentRow['vendor_name'] }}</td>
+                                                        <td class="ps-3 fw-semibold" style="box-shadow: inset 4px 0 0 #0d6efd;">
+                                                            {{ $mostRecentRow['vendor_name'] }}
+                                                        </td>
                                                         <td class="text-center fw-semibold">
                                                             <div>{{ $currency }} {{ number_format($rNett, 2, ',', '.') }}</div>
                                                             @if ($rHasDisc)
                                                                 <div class="text-muted small fw-normal" style="font-size: 0.7rem;">
                                                                     @if ($rDisc > 0)
-                                                                        <span class="text-danger fw-semibold">Disc. {{ rtrim(rtrim(number_format($rDisc, 2, ',', '.'), '0'), ',') }}%</span> &bull; 
+                                                                        <span class="text-danger fw-semibold">Disc.
+                                                                            {{ rtrim(rtrim(number_format($rDisc, 2, ',', '.'), '0'), ',') }}%</span>
+                                                                        &bull;
                                                                     @endif
                                                                     List: {{ number_format($rList, 0, ',', '.') }}
                                                                 </div>
@@ -960,7 +1033,8 @@
                                                         <td class="text-center">{{ $mostRecentRow['uom'] }}</td>
                                                         <td>
                                                             @if (!empty($mostRecentRow['order_id']))
-                                                                <a href="{{ route('rfq.show', $mostRecentRow['order_id']) }}" class="text-decoration-none small">
+                                                                <a href="{{ route('rfq.show', $mostRecentRow['order_id']) }}"
+                                                                    class="text-decoration-none small">
                                                                     {{ $mostRecentRow['po_name'] }}
                                                                 </a>
                                                             @else
@@ -983,12 +1057,13 @@
                                                     </tr>
                                                 @endif
 
-                                                {{-- Row 3+: Standalone Best Price per Year (for years distinct from Latest Purchase) --}}
+                                                {{-- Row 3+: Standalone Best Price per Year (for years distinct from Latest
+                                                Purchase) --}}
                                                 @foreach ($standaloneYearlyBestRows as $yr => $yearlyRow)
                                                     @php
                                                         $yNett = $getHistNett($yearlyRow);
-                                                        $yList = (float)($yearlyRow['price_unit'] ?? 0);
-                                                        $yDisc = (float)($yearlyRow['discount'] ?? 0);
+                                                        $yList = (float) ($yearlyRow['price_unit'] ?? 0);
+                                                        $yDisc = (float) ($yearlyRow['discount'] ?? 0);
                                                         $yHasDisc = ($yDisc > 0) || ($yList > 0 && abs($yNett - $yList) > 0.01);
                                                     @endphp
                                                     <tr class="price-best">
@@ -998,7 +1073,9 @@
                                                             @if ($yHasDisc)
                                                                 <div class="text-muted small fw-normal" style="font-size: 0.7rem;">
                                                                     @if ($yDisc > 0)
-                                                                        <span class="text-danger fw-semibold">Disc. {{ rtrim(rtrim(number_format($yDisc, 2, ',', '.'), '0'), ',') }}%</span> &bull; 
+                                                                        <span class="text-danger fw-semibold">Disc.
+                                                                            {{ rtrim(rtrim(number_format($yDisc, 2, ',', '.'), '0'), ',') }}%</span>
+                                                                        &bull;
                                                                     @endif
                                                                     List: {{ number_format($yList, 0, ',', '.') }}
                                                                 </div>
@@ -1008,7 +1085,8 @@
                                                         <td class="text-center">{{ $yearlyRow['uom'] }}</td>
                                                         <td>
                                                             @if (!empty($yearlyRow['order_id']))
-                                                                <a href="{{ route('rfq.show', $yearlyRow['order_id']) }}" class="text-decoration-none small">
+                                                                <a href="{{ route('rfq.show', $yearlyRow['order_id']) }}"
+                                                                    class="text-decoration-none small">
                                                                     {{ $yearlyRow['po_name'] }}
                                                                 </a>
                                                             @else
@@ -1021,18 +1099,21 @@
                                                         <td class="text-center">
                                                             <span class="badge bg-success">&#9733; Best Price {{ $yr }}</span>
                                                             @if ($yNett == $globalMin && count($bestPriceByYear) > 1)
-                                                                <span class="badge bg-success-subtle text-success border border-success-subtle" style="font-size: 0.65rem;">All-Time Best</span>
+                                                                <span
+                                                                    class="badge bg-success-subtle text-success border border-success-subtle"
+                                                                    style="font-size: 0.65rem;">All-Time Best</span>
                                                             @endif
                                                         </td>
                                                     </tr>
                                                 @endforeach
 
-                                                {{-- Row 4: Highest Price (shown if distinct from Latest and all Best Price rows) --}}
+                                                {{-- Row 4: Highest Price (shown if distinct from Latest and all Best Price rows)
+                                                --}}
                                                 @if ($showWorstRow)
                                                     @php
                                                         $wNett = $getHistNett($worstPriceRow);
-                                                        $wList = (float)($worstPriceRow['price_unit'] ?? 0);
-                                                        $wDisc = (float)($worstPriceRow['discount'] ?? 0);
+                                                        $wList = (float) ($worstPriceRow['price_unit'] ?? 0);
+                                                        $wDisc = (float) ($worstPriceRow['discount'] ?? 0);
                                                         $wHasDisc = ($wDisc > 0) || ($wList > 0 && abs($wNett - $wList) > 0.01);
                                                     @endphp
                                                     <tr class="price-worst">
@@ -1042,7 +1123,9 @@
                                                             @if ($wHasDisc)
                                                                 <div class="text-muted small fw-normal" style="font-size: 0.7rem;">
                                                                     @if ($wDisc > 0)
-                                                                        <span class="text-danger fw-semibold">Disc. {{ rtrim(rtrim(number_format($wDisc, 2, ',', '.'), '0'), ',') }}%</span> &bull; 
+                                                                        <span class="text-danger fw-semibold">Disc.
+                                                                            {{ rtrim(rtrim(number_format($wDisc, 2, ',', '.'), '0'), ',') }}%</span>
+                                                                        &bull;
                                                                     @endif
                                                                     List: {{ number_format($wList, 0, ',', '.') }}
                                                                 </div>
@@ -1052,7 +1135,8 @@
                                                         <td class="text-center">{{ $worstPriceRow['uom'] }}</td>
                                                         <td>
                                                             @if (!empty($worstPriceRow['order_id']))
-                                                                <a href="{{ route('rfq.show', $worstPriceRow['order_id']) }}" class="text-decoration-none small">
+                                                                <a href="{{ route('rfq.show', $worstPriceRow['order_id']) }}"
+                                                                    class="text-decoration-none small">
                                                                     {{ $worstPriceRow['po_name'] }}
                                                                 </a>
                                                             @else
@@ -1071,7 +1155,8 @@
                                                 @if (!$mostRecentRow)
                                                     <tr>
                                                         <td colspan="7" class="text-center text-muted py-3 small">
-                                                            <i class="bi bi-clock-history me-1"></i>No past purchase history found in Odoo for this product.
+                                                            <i class="bi bi-clock-history me-1"></i>No past purchase history found in
+                                                            Odoo for this product.
                                                         </td>
                                                     </tr>
                                                 @endif
@@ -1090,19 +1175,19 @@
         </div>{{-- end tabApproval --}}
 
         {{-- ════════════════════════════════════════════════════════ --}}
-        {{-- TAB 2: CLVP DOCUMENT                                    --}}
+        {{-- TAB 2: CLVP DOCUMENT --}}
         {{-- ════════════════════════════════════════════════════════ --}}
         <div class="tab-pane fade" id="tabClvp">
 
             @if (!Auth::user()->isViewer())
-            <div class="d-flex justify-content-end mb-3 gap-2">
-                <a href="{{ route('comparisons.pdf', $comparison) }}" target="_blank" class="btn btn-danger btn-sm">
-                    <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF
-                </a>
-                <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
-                    <i class="bi bi-printer me-1"></i>Print
-                </button>
-            </div>
+                <div class="d-flex justify-content-end mb-3 gap-2">
+                    <a href="{{ route('comparisons.pdf', $comparison) }}" target="_blank" class="btn btn-danger btn-sm">
+                        <i class="bi bi-file-earmark-pdf me-1"></i>Download PDF
+                    </a>
+                    <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+                        <i class="bi bi-printer me-1"></i>Print
+                    </button>
+                </div>
             @endif
 
             {{-- Post to Odoo modal hidden --}}
@@ -1110,8 +1195,7 @@
                 <div class="modal fade" id="odooPostModal" tabindex="-1">
                     <div class="modal-dialog">
                         <div class="modal-content">
-                            <form method="POST" action="{{ route('comparisons.odoo-post', $comparison) }}"
-                                id="odooPostForm">
+                            <form method="POST" action="{{ route('comparisons.odoo-post', $comparison) }}" id="odooPostForm">
                                 @csrf
                                 <div class="modal-header">
                                     <h6 class="modal-title">
@@ -1152,7 +1236,7 @@
                     </div>
                 </div>
                 <script>
-                    document.getElementById('odooPostForm').addEventListener('submit', function() {
+                    document.getElementById('odooPostForm').addEventListener('submit', function () {
                         const btn = document.getElementById('odooPostBtn');
                         btn.disabled = true;
                         btn.innerHTML = '<span class="spinner-border spinner-border-sm me-1"></span>Posting…';
@@ -1210,19 +1294,19 @@
                     <thead>
                         {{-- Row 1: fixed headers + "MITRA BISNIS" spanning vendor cols --}}
                         <tr>
-                            <th rowspan="2"
-                                style="border:1px solid #000; padding:4px 6px; text-align:center; width:28px;">No</th>
+                            <th rowspan="2" style="border:1px solid #000; padding:4px 6px; text-align:center; width:28px;">
+                                No</th>
                             <th rowspan="2" style="border:1px solid #000; padding:4px 6px; text-align:center;">Nama
                                 Barang</th>
-                            <th rowspan="2"
-                                style="border:1px solid #000; padding:4px 6px; text-align:center; width:60px;">Kode Barang
+                            <th rowspan="2" style="border:1px solid #000; padding:4px 6px; text-align:center; width:60px;">
+                                Kode Barang
                             </th>
-                            <th rowspan="2"
-                                style="border:1px solid #000; padding:4px 6px; text-align:center; width:36px;">Qty</th>
-                            <th rowspan="2"
-                                style="border:1px solid #000; padding:4px 6px; text-align:center; width:36px;">UoM</th>
-                            <th rowspan="2"
-                                style="border:1px solid #000; padding:4px 6px; text-align:center; width:90px;">Pricelist
+                            <th rowspan="2" style="border:1px solid #000; padding:4px 6px; text-align:center; width:36px;">
+                                Qty</th>
+                            <th rowspan="2" style="border:1px solid #000; padding:4px 6px; text-align:center; width:36px;">
+                                UoM</th>
+                            <th rowspan="2" style="border:1px solid #000; padding:4px 6px; text-align:center; width:90px;">
+                                Pricelist
                                 Original</th>
                             @if (!empty($vendors))
                                 <th colspan="{{ count($vendors) }}"
@@ -1239,7 +1323,7 @@
                                 @endphp
                                 <th
                                     style="border:1px solid #000; padding:4px 6px; text-align:center; min-width:110px;
-                                {{ $isRec ? 'background:#d4edda;' : '' }}">
+                                                                                                                        {{ $isRec ? 'background:#d4edda;' : '' }}">
                                     <div style="font-weight:bold;">{{ $v['name'] ?? '—' }}</div>
                                     @if (!empty($v['pic']))
                                         <div style="font-weight:normal; font-size:10px;">PIC : {{ $v['pic'] }}</div>
@@ -1274,6 +1358,8 @@
                                 $rl = $rfqProductLines[$ri] ?? null;
                                 $pCode = !empty($row['product_code']) ? $row['product_code'] : ($rl ? $rl['product_code'] ?? '' : '');
                                 $pName = !empty($row['product_name']) ? $row['product_name'] : ($rl ? $rl['name'] : '');
+                                $pDesc = !empty($row['product_description']) ? $row['product_description'] : ($rl ? $rl['name'] ?? '' : '');
+                                $clvpProductName = \App\Models\VendorComparison::formatClvpProductName((string) $pName, (string) $pDesc);
                             @endphp
                             <tr>
                                 <td style="border:1px solid #000; padding:4px 6px; text-align:center;">{{ $ri + 1 }}
@@ -1283,16 +1369,18 @@
                                         <span
                                             style="background:#6c757d;color:#fff;padding:1px 4px;border-radius:3px;font-size:8px;margin-right:3px;">{{ $pCode }}</span>
                                     @endif
-                                    {{ $pName }}
+                                    {{ $clvpProductName }}
                                 </td>
                                 <td
                                     style="border:1px solid #000; padding:4px 6px; text-align:center; color:#888; font-size:10px;">
                                     {{ $pCode }}
                                 </td>
                                 <td style="border:1px solid #000; padding:4px 6px; text-align:center;">
-                                    {{ $row['qty'] ?? '' }}</td>
+                                    {{ $row['qty'] ?? '' }}
+                                </td>
                                 <td style="border:1px solid #000; padding:4px 6px; text-align:center;">
-                                    {{ $row['uom'] ?? '' }}</td>
+                                    {{ $row['uom'] ?? '' }}
+                                </td>
                                 <td style="border:1px solid #000; padding:4px 6px; text-align:right;">
                                     {{ number_format($row['pricelist_original'] ?? 0, 0, ',', '.') }}
                                 </td>
@@ -1305,10 +1393,10 @@
                                         preg_match('/[\d.]+/', $v['discount'] ?? '', $dm);
                                         $dRate = isset($dm[0]) ? (float) $dm[0] / 100 : 0;
                                         // Backward-compat: old sparepart stored base price. If price ≈ pricelist, apply discount.
-                                        $isBasePrice = $pricelist > 0 && $price !== null && abs((float)$price - $pricelist) < 2;
+                                        $isBasePrice = $pricelist > 0 && $price !== null && abs((float) $price - $pricelist) < 2;
                                         $displayPrice = ($dType === 'percent' && $isBasePrice)
-                                            ? (float)$price * (1 - $dRate)
-                                            : (float)$price;
+                                            ? (float) $price * (1 - $dRate)
+                                            : (float) $price;
                                     @endphp
                                     <td
                                         style="border:1px solid #000; padding:4px 6px; text-align:right; {{ $isRec ? 'background:#f0fff4;' : '' }}">
@@ -1372,7 +1460,7 @@
                                 @php
                                     $origTotal = 0;
                                     foreach ($vpRows as $row) {
-                                        $origTotal += (float)($row['pricelist_original'] ?? 0) * (float)($row['qty'] ?? 1);
+                                        $origTotal += (float) ($row['pricelist_original'] ?? 0) * (float) ($row['qty'] ?? 1);
                                     }
                                 @endphp
                                 {{ $currency }}{{ number_format($origTotal, 0, ',', '.') }}
@@ -1515,25 +1603,25 @@
 
                 {{-- If approved, show approval signatures --}}
                 {{-- @if ($comparison->isApproved())
-                    <div class="mt-2 d-flex gap-5" style="font-size:11px;">
-                        <div style="text-align:center;">
-                            Disetujui Supervisor,<br><br><br>
-                            ({{ $comparison->supervisor->name ?? '—' }})<br>
-                            <small>{{ $comparison->supervisor_approved_at?->format('d/m/Y') }}</small>
-                        </div>
-                        <div style="text-align:center;">
-                            Disetujui Manager,<br><br><br>
-                            ({{ $comparison->manager->name ?? '—' }})<br>
-                            <small>{{ $comparison->manager_approved_at?->format('d/m/Y') }}</small>
-                        </div>
+                <div class="mt-2 d-flex gap-5" style="font-size:11px;">
+                    <div style="text-align:center;">
+                        Disetujui Supervisor,<br><br><br>
+                        ({{ $comparison->supervisor->name ?? '—' }})<br>
+                        <small>{{ $comparison->supervisor_approved_at?->format('d/m/Y') }}</small>
                     </div>
+                    <div style="text-align:center;">
+                        Disetujui Manager,<br><br><br>
+                        ({{ $comparison->manager->name ?? '—' }})<br>
+                        <small>{{ $comparison->manager_approved_at?->format('d/m/Y') }}</small>
+                    </div>
+                </div>
                 @endif --}}
             </div>{{-- end clvpDocument --}}
 
         </div>{{-- end tabClvp --}}
 
         {{-- ════════════════════════════════════════════════════════ --}}
-        {{-- TAB 3: AUDIT LOG                                         --}}
+        {{-- TAB 3: AUDIT LOG --}}
         {{-- ════════════════════════════════════════════════════════ --}}
         <div class="tab-pane fade" id="tabLog">
             <div style="max-width: 760px;">
@@ -1545,49 +1633,60 @@
                         $origCmp = $allRevisions->first();
                     @endphp
                     @if ($isRevision)
-                        <div class="alert border-0 shadow-sm d-flex gap-3 align-items-start mb-3" style="background: #f0fdf4; border-left: 4px solid #16a34a !important;">
+                        <div class="alert border-0 shadow-sm d-flex gap-3 align-items-start mb-3"
+                            style="background: #f0fdf4; border-left: 4px solid #16a34a !important;">
                             <i class="bi bi-arrow-repeat fs-4 text-success flex-shrink-0 mt-1"></i>
                             <div class="flex-grow-1">
                                 <div class="fw-bold text-dark" style="font-size:0.92rem;">
                                     Komparasi Ini Adalah Komparasi Revisi (PO: {{ $comparison->po_name }})
                                 </div>
                                 <div class="text-secondary small mt-1">
-                                    Dokumen ini diajukan untuk merevisi komparasi sebelumnya (<strong>{{ $origCmp->comparison_code }}</strong>)
+                                    Dokumen ini diajukan untuk merevisi komparasi sebelumnya
+                                    (<strong>{{ $origCmp->comparison_code }}</strong>)
                                     @if ($origCmp->cancelled_at)
-                                        yang dibatalkan oleh <strong>{{ $origCmp->cancelledBy->name ?? 'Manager' }}</strong> pada {{ $origCmp->cancelled_at?->format('d M Y H:i') }}.
+                                        yang dibatalkan oleh <strong>{{ $origCmp->cancelledBy->name ?? 'Manager' }}</strong> pada
+                                        {{ $origCmp->cancelled_at?->format('d M Y H:i') }}.
                                     @elseif ($origCmp->rejected_at)
-                                        yang ditolak oleh <strong>{{ $origCmp->rejectedBy->name ?? 'Approver' }}</strong> pada {{ $origCmp->rejected_at?->format('d M Y H:i') }}.
+                                        yang ditolak oleh <strong>{{ $origCmp->rejectedBy->name ?? 'Approver' }}</strong> pada
+                                        {{ $origCmp->rejected_at?->format('d M Y H:i') }}.
                                     @endif
                                 </div>
                                 @if ($origCmp->cancel_reason)
                                     <div class="mt-2 p-2 rounded bg-white border border-success-subtle small text-dark">
-                                        <i class="bi bi-chat-quote-fill me-1 text-warning"></i><strong>Alasan Pembatalan / Catatan Revisi:</strong> "{{ $origCmp->cancel_reason }}"
+                                        <i class="bi bi-chat-quote-fill me-1 text-warning"></i><strong>Alasan Pembatalan / Catatan
+                                            Revisi:</strong> "{{ $origCmp->cancel_reason }}"
                                     </div>
                                 @elseif ($origCmp->rejection_reason)
                                     <div class="mt-2 p-2 rounded bg-white border border-danger-subtle small text-dark">
-                                        <i class="bi bi-chat-quote-fill me-1 text-danger"></i><strong>Alasan Penolakan:</strong> "{{ $origCmp->rejection_reason }}"
+                                        <i class="bi bi-chat-quote-fill me-1 text-danger"></i><strong>Alasan Penolakan:</strong>
+                                        "{{ $origCmp->rejection_reason }}"
                                     </div>
                                 @endif
                             </div>
                         </div>
                     @else
-                        <div class="alert border-0 shadow-sm d-flex gap-3 align-items-start mb-3" style="background: #fffbeb; border-left: 4px solid #f59e0b !important;">
+                        <div class="alert border-0 shadow-sm d-flex gap-3 align-items-start mb-3"
+                            style="background: #fffbeb; border-left: 4px solid #f59e0b !important;">
                             <i class="bi bi-clock-history fs-4 text-warning flex-shrink-0 mt-1"></i>
                             <div class="flex-grow-1">
                                 <div class="fw-bold text-dark" style="font-size:0.92rem;">
                                     Dokumen Ini Adalah Komparasi 1 (Original)
                                 </div>
                                 <div class="text-secondary small mt-1">
-                                    Komparasi ini telah dibatalkan untuk revisi. Pengadaan telah dilanjutkan pada dokumen komparasi revisi baru.
+                                    Komparasi ini telah dibatalkan untuk revisi. Pengadaan telah dilanjutkan pada dokumen komparasi
+                                    revisi baru.
                                 </div>
                                 @if ($comparison->cancel_reason)
                                     <div class="mt-2 p-2 rounded bg-white border border-warning-subtle small text-dark">
-                                        <i class="bi bi-chat-quote-fill me-1 text-warning"></i><strong>Alasan Pembatalan:</strong> "{{ $comparison->cancel_reason }}"
+                                        <i class="bi bi-chat-quote-fill me-1 text-warning"></i><strong>Alasan Pembatalan:</strong>
+                                        "{{ $comparison->cancel_reason }}"
                                     </div>
                                 @endif
                                 <div class="mt-2">
-                                    <a href="{{ route('comparisons.show', $allRevisions->last()) }}" class="btn btn-sm btn-outline-dark fw-semibold">
-                                        <i class="bi bi-arrow-right-circle me-1"></i>Buka Comparison Revisi Aktif ({{ $allRevisions->last()->comparison_code }}) &rarr;
+                                    <a href="{{ route('comparisons.show', $allRevisions->last()) }}"
+                                        class="btn btn-sm btn-outline-dark fw-semibold">
+                                        <i class="bi bi-arrow-right-circle me-1"></i>Buka Comparison Revisi Aktif
+                                        ({{ $allRevisions->last()->comparison_code }}) &rarr;
                                     </a>
                                 </div>
                             </div>
@@ -1597,16 +1696,20 @@
 
                 {{-- Activity Log Card --}}
                 <div class="card shadow-sm border-0">
-                    <div class="card-header bg-light py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
+                    <div
+                        class="card-header bg-light py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <h6 class="mb-0 fw-semibold text-dark">
                             <i class="bi bi-journal-text me-2 text-primary"></i>Activity Log
                         </h6>
                         @if (isset($allRevisions) && $allRevisions->count() > 1)
                             <div class="btn-group btn-group-sm" role="group">
-                                <button type="button" class="btn btn-outline-primary btn-sm active" id="btnLogAll" onclick="toggleLogView('all')">
-                                    <i class="bi bi-clock-history me-1"></i>Semua Versi PO ({{ $allRevisions->sum(fn($r) => $r->logs->count()) }})
+                                <button type="button" class="btn btn-outline-primary btn-sm active" id="btnLogAll"
+                                    onclick="toggleLogView('all')">
+                                    <i class="bi bi-clock-history me-1"></i>Semua Versi PO
+                                    ({{ $allRevisions->sum(fn($r) => $r->logs->count()) }})
                                 </button>
-                                <button type="button" class="btn btn-outline-primary btn-sm" id="btnLogCurrent" onclick="toggleLogView('current')">
+                                <button type="button" class="btn btn-outline-primary btn-sm" id="btnLogCurrent"
+                                    onclick="toggleLogView('current')">
                                     Hanya Versi Ini ({{ $comparison->logs->count() }})
                                 </button>
                             </div>
@@ -1615,7 +1718,8 @@
 
                     <div class="card-body p-0">
                         {{-- VIEW 1: Current Comparison Only --}}
-                        <div id="logCurrentContainer" class="{{ isset($allRevisions) && $allRevisions->count() > 1 ? 'd-none' : '' }}">
+                        <div id="logCurrentContainer"
+                            class="{{ isset($allRevisions) && $allRevisions->count() > 1 ? 'd-none' : '' }}">
                             @if ($comparison->logs->isEmpty())
                                 <div class="p-4 text-center text-muted small">Belum ada riwayat aktivitas yang tercatat.</div>
                             @else
@@ -1635,15 +1739,18 @@
                                         $isThisCmp = $rev->id === $comparison->id;
                                         $revTitle = $revIdx === 0 ? 'Comparison 1 (Original)' : ($allRevisions->count() === 2 ? 'Comparison Revisi' : 'Comparison Revisi ' . $revIdx);
                                     @endphp
-                                    <div class="p-3 {{ $revIdx > 0 ? 'border-top' : '' }}" style="{{ $isThisCmp ? 'background: #f8fafc;' : '' }}">
-                                        <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 pb-2 border-bottom">
+                                    <div class="p-3 {{ $revIdx > 0 ? 'border-top' : '' }}"
+                                        style="{{ $isThisCmp ? 'background: #f8fafc;' : '' }}">
+                                        <div
+                                            class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-2 pb-2 border-bottom">
                                             <div class="d-flex align-items-center gap-2">
                                                 <span class="badge {{ $isThisCmp ? 'bg-primary' : 'bg-secondary' }} px-2 py-1">
                                                     {{ $revTitle }}
                                                 </span>
                                                 <strong class="text-dark small">{{ $rev->comparison_code }}</strong>
                                                 @if ($isThisCmp)
-                                                    <span class="badge bg-primary-subtle text-primary border" style="font-size:0.68rem;">Dokumen Saat Ini</span>
+                                                    <span class="badge bg-primary-subtle text-primary border"
+                                                        style="font-size:0.68rem;">Dokumen Saat Ini</span>
                                                 @else
                                                     <a href="{{ route('comparisons.show', $rev) }}" class="small text-decoration-none">
                                                         <i class="bi bi-box-arrow-up-right me-1"></i>Buka Dokumen
@@ -1668,7 +1775,8 @@
                                         @endif
                                     </div>
                                     @if ($revIdx < $allRevisions->count() - 1)
-                                        <div class="py-1 px-3 bg-light text-center border-top border-bottom small text-muted d-flex align-items-center justify-content-center gap-2">
+                                        <div
+                                            class="py-1 px-3 bg-light text-center border-top border-bottom small text-muted d-flex align-items-center justify-content-center gap-2">
                                             <i class="bi bi-arrow-down-circle text-primary"></i>
                                             <span class="fw-semibold">Transisi Revisi Pengadaan</span>
                                             <i class="bi bi-arrow-down-circle text-primary"></i>
