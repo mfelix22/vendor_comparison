@@ -344,7 +344,9 @@
                         $isSelected = (($v['name'] ?? '') === $comparison->selected_vendor);
                         $offered = (float)($v['unit_price'] ?? $v['offered_price'] ?? $v['net_price'] ?? $comparison->pricelist_ori ?? 0);
                         $disc = (float)($v['discount'] ?? 0);
-                        $netUnit = $offered > 0 ? max(0, $offered - $disc) : 0;
+                        $cb = (float)($v['cashback'] ?? 0);
+                        $totBen = (float)($v['total_benefit'] ?? ($disc + $cb));
+                        $netUnit = $offered > 0 ? max(0, $offered - $totBen) : 0;
                         $netTotal = $netUnit * $comparison->qty;
                     @endphp
                     <td class="text-center fw-bold {{ $isSelected ? 'selected-vendor' : '' }}" style="color:#000; white-space:nowrap;">

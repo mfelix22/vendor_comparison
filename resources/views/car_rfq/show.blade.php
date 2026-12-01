@@ -536,8 +536,8 @@ document.addEventListener('DOMContentLoaded', function() {
                 totalBenefitInp.value = totalBenefit;
             }
 
-            // Net Unit Cost = Harga OTR - Diskon (Cashback is informational only)
-            const netUnitCost = Math.max(0, unitPrice - discount);
+            // Net Unit Cost = Harga OTR - (Diskon + Cashback)
+            const netUnitCost = Math.max(0, unitPrice - totalBenefit);
             const totalOrderCost = netUnitCost * qty;
 
             summaryData.push({
@@ -575,15 +575,15 @@ document.addEventListener('DOMContentLoaded', function() {
         const rows = [
             { label: 'Harga OTR', format: d => fmt(d.unitPrice), class: 'fw-bold' },
             { label: 'Diskon (Unit)', format: d => d.discount > 0 ? `<span class="text-success fw-bold">-${fmt(d.discount)}</span>` : '—' },
-            { label: 'Cashback (Unit) <span class="text-muted fw-normal small">(Info)</span>', format: d => d.cashback > 0 ? `<span class="text-primary fw-bold">${fmt(d.cashback)}</span>` : '—' },
+            { label: 'Cashback (Unit)', format: d => d.cashback > 0 ? `<span class="text-primary fw-bold">-${fmt(d.cashback)}</span>` : '—' },
             { label: 'Total Benefit (Diskon + Cashback)', format: d => `<span class="badge bg-success-subtle text-success border border-success-subtle">${fmt(d.totalBenefit)}</span>` },
-            { label: 'Net Price / Unit (After Diskon)', format: d => `<span class="fw-bold">${fmt(d.netUnitCost)}</span>` },
+            { label: 'Net Price / Unit (After Diskon + Cashback)', format: d => `<span class="fw-bold">${fmt(d.netUnitCost)}</span>` },
             { label: `Total Order Cost (${qty} Units)`, format: d => `<span class="fw-bold text-dark fs-6">${fmt(d.totalOrderCost)}</span>`, class: 'table-light' },
         ];
 
         let html = '';
         rows.forEach(r => {
-            html += `<tr class="${r.class || ''}"><td class="text-start ps-3 fw-semibold">${r.label}</td><td>${r.label === 'Harga OTR' || r.label === 'Net Price / Unit (After Diskon)' ? fmt(pricelist) : '—'}</td>`;
+            html += `<tr class="${r.class || ''}"><td class="text-start ps-3 fw-semibold">${r.label}</td><td>${r.label === 'Harga OTR' || r.label === 'Net Price / Unit (After Diskon + Cashback)' ? fmt(pricelist) : '—'}</td>`;
             dealers.forEach(d => {
                 html += `<td>${r.format(d)}</td>`;
             });
@@ -781,12 +781,12 @@ document.addEventListener('DOMContentLoaded', function() {
         });
         if (hasFourthCol) r7Dealers += `<td style="border:1px solid #000;"></td>`;
 
-        // Row 8: TOTAL ( (Harga OTR - Diskon) * Qty; Cashback is info only )
+        // Row 8: TOTAL ( (Harga OTR - (Diskon + Cashback)) * Qty )
         const qtyNum = parseFloat(qty) || 1;
         let rTotalDealers = '';
         vendors.forEach(v => {
             const isRec = (v.name === selectedVendor);
-            const netUnit = v.unitPrice > 0 ? Math.max(0, v.unitPrice - v.discount) : 0;
+            const netUnit = v.unitPrice > 0 ? Math.max(0, v.unitPrice - v.totalBenefit) : 0;
             const netTotal = netUnit * qtyNum;
             rTotalDealers += `
                 <td style="border:1px solid #000; padding:5px 6px; text-align:center; vertical-align:middle; font-size:11px; font-weight:bold; color:#000; white-space:nowrap; ${isRec ? 'background:#f0fff4;' : ''}">

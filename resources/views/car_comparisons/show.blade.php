@@ -484,13 +484,15 @@
                             return $prefix . ' Rp ' . number_format($val, 0, ',', '.');
                         };
 
-                        // Calculate system best vendor (cheapest net price: Harga OTR - Discount; Cashback is informational)
+                        // Calculate system best vendor (cheapest net price: Harga OTR - (Discount + Cashback))
                         $systemBestName = null;
                         $lowestNet = PHP_FLOAT_MAX;
                         foreach ($vendors as $v) {
                             $offered = (float)($v['unit_price'] ?? $v['offered_price'] ?? $v['net_price'] ?? $comparison->pricelist_ori ?? 0);
                             $disc = (float)($v['discount'] ?? 0);
-                            $net = (float)($v['net_price'] ?? ($offered > 0 ? max(0, $offered - $disc) : 0));
+                            $cb = (float)($v['cashback'] ?? 0);
+                            $totBen = (float)($v['total_benefit'] ?? ($disc + $cb));
+                            $net = (float)($v['net_price'] ?? ($offered > 0 ? max(0, $offered - $totBen) : 0));
                             if ($net > 0 && $net < $lowestNet) {
                                 $lowestNet = $net;
                                 $systemBestName = $v['name'] ?? null;
@@ -504,7 +506,9 @@
                             if (($v['name'] ?? '') === $comparison->selected_vendor) {
                                 $offered = (float)($v['unit_price'] ?? $v['offered_price'] ?? $v['net_price'] ?? $comparison->pricelist_ori ?? 0);
                                 $disc = (float)($v['discount'] ?? 0);
-                                $net = (float)($v['net_price'] ?? ($offered > 0 ? max(0, $offered - $disc) : 0));
+                                $cb = (float)($v['cashback'] ?? 0);
+                                $totBen = (float)($v['total_benefit'] ?? ($disc + $cb));
+                                $net = (float)($v['net_price'] ?? ($offered > 0 ? max(0, $offered - $totBen) : 0));
                                 $selectedSubtotal = (float)($v['subtotal'] ?? ($net * $comparison->qty));
                                 break;
                             }
@@ -675,7 +679,7 @@
                                                 $disc = (float)($v['discount'] ?? 0);
                                                 $cb = (float)($v['cashback'] ?? 0);
                                                 $totBen = (float)($v['total_benefit'] ?? ($disc + $cb));
-                                                $net = (float)($v['net_price'] ?? ($offered > 0 ? max(0, $offered - $disc) : 0));
+                                                $net = (float)($v['net_price'] ?? ($offered > 0 ? max(0, $offered - $totBen) : 0));
                                                 $subtotal = (float)($v['subtotal'] ?? ($net * $comparison->qty));
                                                 $avail = strtolower($v['availability'] ?? $v['ready_indent'] ?? '');
                                                 $isReady = ($avail === 'ready' || !empty($v['ready']));
@@ -1012,7 +1016,9 @@
                                     $isRec = ($v['name'] ?? '') === $comparison->selected_vendor;
                                     $offered = (float)($v['unit_price'] ?? $v['offered_price'] ?? $v['net_price'] ?? $comparison->pricelist_ori ?? 0);
                                     $disc = (float)($v['discount'] ?? 0);
-                                    $netUnit = $offered > 0 ? max(0, $offered - $disc) : 0;
+                                    $cb = (float)($v['cashback'] ?? 0);
+                                    $totBen = (float)($v['total_benefit'] ?? ($disc + $cb));
+                                    $netUnit = $offered > 0 ? max(0, $offered - $totBen) : 0;
                                     $netTotal = $netUnit * $comparison->qty;
                                 @endphp
                                 <td style="border:1px solid #000; padding:5px 6px; text-align:center; vertical-align:middle; font-weight:bold; color:#000; white-space:nowrap; {{ $isRec ? 'background:#f0fff4;' : '' }}">
