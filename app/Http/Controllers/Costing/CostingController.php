@@ -227,7 +227,7 @@ class CostingController extends Controller
     {
         $costing->load(['creator', 'vehicles.accessories']);
 
-        // Auto-sort vehicles in national geographic sequence: Jawa -> Bali -> Nusa Tenggara -> Sumatra -> Kalimantan -> Sulawesi -> Papua
+        // Auto-sort vehicles grouped by Vehicle Type (A-Z), then national geographic sequence per type
         $sortedVehicles = CostingVehicle::sortVehicles($costing->vehicles);
         $costing->setRelation('vehicles', $sortedVehicles);
 
