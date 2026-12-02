@@ -190,7 +190,7 @@ class CostingExportService
      */
     private function buildSheet(\PhpOffice\PhpSpreadsheet\Worksheet\Worksheet $sheet, Costing $costing, bool $isSmd): void
     {
-        // Auto-sort vehicles in national geographic sequence: Jawa -> Bali -> Nusa Tenggara -> Sumatra -> Kalimantan -> Sulawesi -> Papua
+        // Auto-sort vehicles grouped by Vehicle Type (A-Z), then national geographic sequence per type
         $vehicles = CostingVehicle::sortVehicles($costing->vehicles);
         $sheet->setTitle($isSmd ? 'SMD' : 'BU AB');
 
@@ -690,8 +690,8 @@ class CostingExportService
         $sheet->setCellValue('A2', "Customer / Project: {$costing->customer_name} | Costing No: {$costing->costing_number} | Tanggal: {$dateFormatted}");
         $sheet->getStyle('A2')->getFont()->setName('Calibri')->setItalic(true)->setSize(10)->getColor()->setRGB('4B5563');
 
-        // Aggregate vehicles by Provinsi and Lokasi Pemakaian
-        $sortedVehicles = CostingVehicle::sortVehicles($costing->vehicles);
+        // Aggregate vehicles by Provinsi and Lokasi Pemakaian (strictly region-sorted regardless of vehicle type)
+        $sortedVehicles = CostingVehicle::sortVehicles($costing->vehicles, false);
 
         $summary = [];
         foreach ($sortedVehicles as $v) {

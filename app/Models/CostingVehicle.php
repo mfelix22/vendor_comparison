@@ -198,7 +198,8 @@ class CostingVehicle extends Model
     }
 
     /**
-     * Sort vehicles in national geographic priority order:
+     * Sort vehicles grouped by Vehicle Type (A-Z) first, then within each type
+     * in national geographic priority order:
      * 1. Jawa
      * 2. Bali
      * 3. Nusa Tenggara
@@ -209,13 +210,31 @@ class CostingVehicle extends Model
      * Followed by Provinsi (asc) -> Pemakaian (asc) -> sort_order (asc)
      *
      * @param mixed $vehicles
+     * @param bool $groupByType Group by vehicle_type (asc) before region sorting
      * @return \Illuminate\Support\Collection
      */
-    public static function sortVehicles($vehicles)
+    public static function sortVehicles($vehicles, bool $groupByType = true)
     {
         $collection = collect($vehicles);
 
-        return $collection->sort(function ($a, $b) {
+        return $collection->sort(function ($a, $b) use ($groupByType) {
+            if ($groupByType) {
+                $typeA = strtolower(trim((string) ($a->vehicle_type ?? '')));
+                $typeB = strtolower(trim((string) ($b->vehicle_type ?? '')));
+                if ($typeA !== $typeB) {
+                    if ($typeA === '' || $typeB === '') {
+                        return $typeA === '' ? 1 : -1;
+                    }
+                    return $typeA <=> $typeB;
+                }
+
+                $brandA = strtolower(trim((string) ($a->brand ?? '')));
+                $brandB = strtolower(trim((string) ($b->brand ?? '')));
+                if ($brandA !== $brandB) {
+                    return $brandA <=> $brandB;
+                }
+            }
+
             $rankA = self::determineRegionRank($a->pulau ?? null, $a->provinsi ?? null);
             $rankB = self::determineRegionRank($b->pulau ?? null, $b->provinsi ?? null);
 

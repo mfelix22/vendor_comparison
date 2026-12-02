@@ -709,7 +709,7 @@
     @endif
 
     @php
-        // Auto-sort vehicles in national geographic sequence: Jawa -> Bali -> Nusa Tenggara -> Sumatra -> Kalimantan -> Sulawesi -> Papua
+        // Auto-sort vehicles grouped by Vehicle Type (A-Z), then national geographic sequence per type
         $vehicles = \App\Models\CostingVehicle::sortVehicles($costing->vehicles);
         $colCount = count($vehicles);
         $colLetters = [];
