@@ -14,6 +14,15 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'costing.access' => \App\Http\Middleware\CostingAccessMiddleware::class,
         ]);
+
+        $middleware->web(append: [
+            \App\Http\Middleware\EnforceCutoverControls::class,
+        ]);
+
+        $middleware->prependToPriorityList(
+            \Illuminate\Routing\Middleware\SubstituteBindings::class,
+            \App\Http\Middleware\EnforceCutoverControls::class,
+        );
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         //

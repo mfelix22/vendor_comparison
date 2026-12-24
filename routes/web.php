@@ -79,6 +79,14 @@ Route::middleware('auth')->group(function () {
         Route::post('/prune', [\App\Http\Controllers\Admin\BackupController::class, 'prune'])->name('prune');
     });
 
+    // Admin: migration / cutover controls
+    Route::prefix('admin/cutover')->name('admin.cutover.')->group(function () {
+        Route::get('/', [\App\Http\Controllers\Admin\CutoverController::class, 'index'])->name('index');
+        Route::post('/toggle', [\App\Http\Controllers\Admin\CutoverController::class, 'toggle'])->name('toggle');
+        Route::post('/settings', [\App\Http\Controllers\Admin\CutoverController::class, 'updateSettings'])->name('settings');
+        Route::get('/status', [\App\Http\Controllers\Admin\CutoverController::class, 'status'])->name('status');
+    });
+
     // Admin & Purchasing Manager: announcements
     Route::prefix('admin/announcements')->name('admin.announcements.')->group(function () {
         Route::get('/', [\App\Http\Controllers\Admin\AnnouncementController::class, 'index'])->name('index');

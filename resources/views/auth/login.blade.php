@@ -75,8 +75,21 @@
                     </div>
                 @endif
 
+                @if (\App\Support\CutoverControl::isBlockingNonAdminLogin())
+                    <div class="alert alert-warning py-2 small">
+                        <div class="fw-bold">
+                            <i class="bi bi-shield-lock-fill me-1"></i>
+                            {{ \App\Support\CutoverControl::isRedirectEnabled() ? 'Auto-Redirect Aktif — Admin Login' : 'Maintenance Mode Aktif — Admin Login' }}
+                        </div>
+                        <div>Hanya akun <strong>Administrator</strong> yang dapat masuk melalui halaman ini.</div>
+                    </div>
+                @endif
+
                 <form method="POST" action="{{ route('login.post') }}">
                     @csrf
+                    @if (\App\Support\CutoverControl::isBlockingNonAdminLogin())
+                        <input type="hidden" name="admin_bypass" value="1">
+                    @endif
 
                     <div class="mb-3">
                         <label class="form-label fw-semibold">Email</label>

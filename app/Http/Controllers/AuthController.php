@@ -26,9 +26,22 @@ class AuthController extends Controller
         ]);
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            $request->session()->regenerate();
             /** @var \App\Models\User $user */
             $user = Auth::user();
+
+            if (\App\Support\CutoverControl::isBlockingNonAdminLogin() && !$user->isAdmin()) {
+                Auth::logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                $msg = \App\Support\CutoverControl::isRedirectEnabled()
+                    ? 'Aplikasi telah dipindahkan ke HARENT Portal. Hanya Administrator yang dapat login saat ini.'
+                    : \App\Support\CutoverControl::maintenanceMessage();
+
+                return back()->withErrors(['email' => $msg])->onlyInput('email');
+            }
+
+            $request->session()->regenerate();
             return redirect()->intended(route('rfq.index'));
         }
 

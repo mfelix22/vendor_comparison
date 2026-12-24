@@ -393,6 +393,17 @@
                                             <i class="bi bi-database-down {{ request()->routeIs('admin.backups.*') ? '' : 'text-success' }}"></i>Backups
                                         </a>
                                     </li>
+                                    <li><hr class="dropdown-divider my-1"></li>
+                                    <li>
+                                        <a class="dropdown-item d-flex align-items-center justify-content-between gap-2 {{ request()->routeIs('admin.cutover.*') ? 'active' : '' }}" href="{{ route('admin.cutover.index') }}">
+                                            <span class="d-flex align-items-center gap-2">
+                                                <i class="bi bi-arrow-left-right {{ request()->routeIs('admin.cutover.*') ? '' : 'text-warning' }}"></i>Migration / Cutover
+                                            </span>
+                                            @if (\App\Support\CutoverControl::hasAnyActive())
+                                                <span class="badge bg-danger rounded-pill" style="font-size: 0.65rem;">ON</span>
+                                            @endif
+                                        </a>
+                                    </li>
                                 </ul>
                             </li>
                         @elseif (Auth::user()->isManager())
@@ -438,6 +449,26 @@
     @endauth
 
     <main class="@yield('main_container_class', 'container-xl') pb-4">
+        @if (Auth::check() && Auth::user()->isAdmin() && \App\Support\CutoverControl::hasAnyActive())
+            <div class="alert alert-warning d-flex flex-wrap align-items-center justify-content-between gap-2 py-2 px-3 mb-3 small shadow-sm d-print-none">
+                <div class="d-flex align-items-center gap-2 flex-wrap fw-semibold">
+                    <i class="bi bi-exclamation-triangle-fill"></i>
+                    <span>CUTOVER CONTROL AKTIF:</span>
+                    @if (\App\Support\CutoverControl::isMaintenanceMode())
+                        <span class="badge bg-warning text-dark">MAINTENANCE MODE</span>
+                    @endif
+                    @if (\App\Support\CutoverControl::isSyncFrozen())
+                        <span class="badge bg-danger">SYNC &amp; JOBS FROZEN</span>
+                    @endif
+                    @if (\App\Support\CutoverControl::isRedirectEnabled())
+                        <span class="badge bg-primary">AUTO-REDIRECT</span>
+                    @endif
+                </div>
+                <a href="{{ route('admin.cutover.index') }}" class="fw-bold text-dark text-decoration-underline">
+                    Kelola Cutover &rarr;
+                </a>
+            </div>
+        @endif
         {{-- Flash messages --}}
         @if (session('success'))
             <div class="alert alert-success alert-dismissible fade show mb-3" role="alert">

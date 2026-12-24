@@ -28,10 +28,17 @@ class BackupDatabase extends Command
      */
     public function handle(BackupService $backupService): int
     {
+        $remark = (string) $this->option('remark');
+        if (\App\Support\CutoverControl::isSyncFrozen() && $remark === 'Scheduled Backup') {
+            $this->info('Skipped scheduled app:backup-db — Cutover Sync & Job Freeze is ACTIVE.');
+            return Command::SUCCESS;
+        }
+
+        \App\Support\CutoverControl::markJobRunning('app:backup-db', 15);
         $this->info('Starting database backup...');
 
         try {
-            $filename = $backupService->create($this->option('remark'));
+            $filename = $backupService->create($remark);
             $this->info("Backup created successfully: {$filename}");
             Log::info("Backup created successfully via CLI: {$filename}");
 
@@ -52,6 +59,8 @@ class BackupDatabase extends Command
             $this->error('Backup failed: ' . $e->getMessage());
             Log::error('BackupDatabase command failed: ' . $e->getMessage());
             return Command::FAILURE;
+        } finally {
+            \App\Support\CutoverControl::clearJobRunning();
         }
     }
 }

@@ -9,8 +9,12 @@ Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
 
-// Automatic Database Backups (Controlled via Web UI)
+// Automatic Database Backups (Controlled via Web UI; paused when Cutover Freeze is ON)
 Schedule::command('app:backup-db')->everyMinute()->when(function () {
+    if (\App\Support\CutoverControl::isSyncFrozen()) {
+        return false;
+    }
+
     $schedule = BackupSchedule::first();
     if (!$schedule || !$schedule->enabled) {
         return false;
