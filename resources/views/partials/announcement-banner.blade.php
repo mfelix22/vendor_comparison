@@ -1,5 +1,7 @@
 @php
-    $activeAnnouncements = \App\Models\Announcement::activeForRoute();
+    $activeAnnouncements = auth()->user()?->isViewer()
+        ? collect()
+        : \App\Models\Announcement::activeForRoute();
 @endphp
 
 @if ($activeAnnouncements->isNotEmpty())
