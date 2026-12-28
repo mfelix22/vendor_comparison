@@ -1610,16 +1610,19 @@
                         @endforeach
                     </tr>
 
-                    {{-- Row 13: Estimasi kenaikan harga --}}
+                    {{-- Row 13: Estimasi kenaikan harga (net of Diskon, floored at 0) --}}
                     <tr>
                         <td class="excel-row-hdr" data-row="13">13</td>
                         <td class="excel-cell cell-times-bold cell-left" data-coord="A13" data-val="Estimasi kenaikan harga">
                             Estimasi kenaikan harga
                         </td>
                         @foreach ($vehicles as $idx => $v)
-                            @php $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); @endphp
-                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}13" data-val="{{ (float)$v->estimasi_kenaikan }}">
-                                {{ number_format($v->estimasi_kenaikan, 0, ',', '.') }}
+                            @php
+                                $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2);
+                                $smdEstimasi = max(0.0, (float)$v->estimasi_kenaikan - (float)$v->diskon);
+                            @endphp
+                            <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}13" data-val="{{ $smdEstimasi }}">
+                                {{ number_format($smdEstimasi, 0, ',', '.') }}
                             </td>
                         @endforeach
                     </tr>
@@ -1634,7 +1637,7 @@
                         @endforeach
                     </tr>
 
-                    {{-- Row 15: Harga setelah estimasi kenaikan (= OTR + Estimasi, NO DISKON!) --}}
+                    {{-- Row 15: Harga setelah estimasi kenaikan (= OTR + max(0, Estimasi - Diskon)) --}}
                     <tr style="background-color: #fefce8;">
                         <td class="excel-row-hdr" data-row="15">15</td>
                         <td class="excel-cell cell-times-bold cell-left" data-coord="A15" data-val="Harga setelah estimasi kenaikan">
@@ -1643,7 +1646,8 @@
                         @foreach ($vehicles as $idx => $v)
                             @php 
                                 $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); 
-                                $afterIncreaseSmd = (float)$v->harga_otr + (float)$v->estimasi_kenaikan;
+                                $smdEstimasi = max(0.0, (float)$v->estimasi_kenaikan - (float)$v->diskon);
+                                $afterIncreaseSmd = (float)$v->harga_otr + $smdEstimasi;
                             @endphp
                             <td class="excel-cell cell-calibri-bold cell-right" data-coord="{{ $colLet }}15" data-formula="={{ $colLet }}11+{{ $colLet }}13" data-val="{{ $afterIncreaseSmd }}">
                                 {{ number_format($afterIncreaseSmd, 0, ',', '.') }}
@@ -1754,7 +1758,8 @@
                         @foreach ($vehicles as $idx => $v)
                             @php 
                                 $colLet = \PhpOffice\PhpSpreadsheet\Cell\Coordinate::stringFromColumnIndex($idx + 2); 
-                                $afterIncreaseSmd = (float)$v->harga_otr + (float)$v->estimasi_kenaikan;
+                                $smdEstimasi = max(0.0, (float)$v->estimasi_kenaikan - (float)$v->diskon);
+                                $afterIncreaseSmd = (float)$v->harga_otr + $smdEstimasi;
                                 $accSum = 0;
                                 foreach ($accNames as $an) {
                                     $accSum += ($accRows[$an]['amounts'][$v->id] ?? 0);
