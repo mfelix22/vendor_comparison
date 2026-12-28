@@ -490,14 +490,15 @@ class CostingExportService
             // Row 12: Blank
             $sheet->getStyle("A12:{$lastColLetter}12")->applyFromArray($thinBorder);
 
-            // Row 13: Estimasi kenaikan harga
+            // Row 13: Estimasi kenaikan harga (net of Diskon, floored at 0 so SMD total aligns with BU AB without exposing Diskon)
             $sheet->setCellValue('A13', 'Estimasi kenaikan harga');
             $sheet->getStyle('A13')->getFont()->setName('Times New Roman')->setBold(true);
             $sheet->getStyle("A13:{$lastColLetter}13")->applyFromArray($thinBorder);
             $cIdx = 2;
             foreach ($vehicles as $v) {
                 $cLet = Coordinate::stringFromColumnIndex($cIdx);
-                $sheet->setCellValue("{$cLet}13", (float) $v->estimasi_kenaikan);
+                $smdEstimasi = max(0.0, (float) $v->estimasi_kenaikan - (float) $v->diskon);
+                $sheet->setCellValue("{$cLet}13", $smdEstimasi);
                 $sheet->getStyle("{$cLet}13")->getFont()->setName('Calibri')->setBold(true);
                 $sheet->getStyle("{$cLet}13")->getNumberFormat()->setFormatCode($numFormat);
                 $cIdx++;
